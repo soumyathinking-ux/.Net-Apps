@@ -102,6 +102,10 @@ Design choices worth knowing:
 
 QuestPDF's Community licence is set in code. If you use this in a company above the revenue threshold, you need a QuestPDF commercial licence.
 
+## Licence
+
+All rights reserved. See [LICENSE](../LICENSE). The code is public to view, not to reuse without permission.
+
 ## Author
 
 Soumyadeep Sarkar
