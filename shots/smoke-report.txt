@@ -1,0 +1,20 @@
+File: sales-messy.csv
+CSV · 6,914 rows × 13 columns · looks like sales data
+Quality: 73 (Fair)
+Findings: 1 critical · 8 warnings · 6 business signals · 3 notes · 0 looking good
+Rendered 11-home-light.png
+Rendered 12-overview-light.png
+Rendered 13-findings-light.png
+Rendered 14-columns-light.png
+Rendered 15-relationships-light.png
+Rendered 16-trends-light.png
+Rendered 17-data-light.png
+Rendered 18-settings-light.png
+Rendered 21-home-dark.png
+Rendered 22-overview-dark.png
+Rendered 23-findings-dark.png
+Rendered 24-columns-dark.png
+Rendered 25-relationships-dark.png
+Rendered 26-trends-dark.png
+Rendered 27-data-dark.png
+Rendered 28-settings-dark.png
