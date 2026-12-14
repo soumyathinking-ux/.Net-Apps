@@ -1,0 +1,139 @@
+<UserControl x:Class="ItilReportBuilder.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="28,24,28,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Report settings" Style="{StaticResource PageTitle}"/>
+        <TextBlock Grid.Row="1" Style="{StaticResource PageIntro}"
+                   Text="Set the reporting period and the SLA targets to measure against. Targets, hours and titles are remembered for next time."/>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left column -->
+                <StackPanel>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Report" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock Text="Title" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Report title"/>
+                            <TextBlock Text="Organisation or team (optional)" Style="{StaticResource FieldLabel}" Margin="0,12,0,4"/>
+                            <TextBox Text="{Binding Organisation, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Organisation"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Period" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock Text="Leave blank to cover every ticket in the file." Style="{StaticResource Muted}" Margin="0,0,0,10"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="From" Style="{StaticResource FieldLabel}"/>
+                                    <DatePicker SelectedDate="{Binding From}" AutomationProperties.Name="Period from"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="To (inclusive)" Style="{StaticResource FieldLabel}"/>
+                                    <DatePicker SelectedDate="{Binding To}" AutomationProperties.Name="Period to"/>
+                                </StackPanel>
+                                <Button Grid.Column="3" Content="Clear" Command="{Binding ClearPeriodCommand}" Margin="12,0,0,0"
+                                        VerticalAlignment="Bottom" Padding="12,6"/>
+                            </Grid>
+                            <TextBlock Text="Trend charts" Style="{StaticResource FieldLabel}" Margin="0,14,0,4"/>
+                            <ComboBox ItemsSource="{Binding Granularities}" SelectedItem="{Binding SelectedGranularity}" AutomationProperties.Name="Trend granularity"/>
+                            <TextBlock Text="Rows in top-N charts" Style="{StaticResource FieldLabel}" Margin="0,14,0,4"/>
+                            <TextBox Text="{Binding TopN}" Width="80" HorizontalAlignment="Left" AutomationProperties.Name="Top N"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Business hours" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock Text="Used for priorities that aren't measured 24x7." Style="{StaticResource Muted}" Margin="0,0,0,10"/>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel>
+                                    <TextBlock Text="Start (HH:mm)" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox Text="{Binding BusinessStart}" Width="90" AutomationProperties.Name="Business hours start"/>
+                                </StackPanel>
+                                <StackPanel Margin="12,0,0,0">
+                                    <TextBlock Text="End (HH:mm)" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox Text="{Binding BusinessEnd}" Width="90" AutomationProperties.Name="Business hours end"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <TextBlock Text="Working days" Style="{StaticResource FieldLabel}" Margin="0,12,0,4"/>
+                            <ItemsControl ItemsSource="{Binding WorkingDays}" IsTabStop="False">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Content="{Binding Label}" IsChecked="{Binding IsOn}" Margin="0,0,14,4"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="Public holidays (yyyy-MM-dd, comma separated)" Style="{StaticResource FieldLabel}" Margin="0,12,0,4"/>
+                            <TextBox Text="{Binding Holidays}" AutomationProperties.Name="Public holidays"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Right column -->
+                <StackPanel Grid.Column="2">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="SLA targets" Style="{StaticResource SectionTitle}"/>
+                                <Button Content="Reset to defaults" Command="{Binding ResetTargetsCommand}" HorizontalAlignment="Right"
+                                        Padding="10,4" FontSize="12"/>
+                            </Grid>
+                            <TextBlock Text="Hours to first response and to resolution, per priority." Style="{StaticResource Muted}" Margin="0,0,0,10"/>
+                            <DataGrid ItemsSource="{Binding Targets}" AutoGenerateColumns="False" HeadersVisibility="Column"
+                                      CanUserSortColumns="False" CanUserReorderColumns="False" CanUserResizeRows="False"
+                                      AutomationProperties.Name="SLA targets">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Priority" Binding="{Binding Label}" IsReadOnly="True" Width="*"/>
+                                    <DataGridTextColumn Header="Response (h)" Binding="{Binding ResponseHours}" Width="100"/>
+                                    <DataGridTextColumn Header="Resolution (h)" Binding="{Binding ResolutionHours}" Width="110"/>
+                                    <DataGridCheckBoxColumn Header="24x7" Binding="{Binding TwentyFourSeven, UpdateSourceTrigger=PropertyChanged}" Width="60"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <TextBlock Text="SLA target (% of tickets within target)" Style="{StaticResource FieldLabel}" Margin="0,14,0,4"/>
+                            <TextBox Text="{Binding SlaTargetPercent}" Width="80" HorizontalAlignment="Left" AutomationProperties.Name="SLA target percent"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="How SLA is measured" Style="{StaticResource SectionTitle}"/>
+                            <CheckBox Content="Use the SLA flag from the file instead of calculating it" IsChecked="{Binding UseFileSla}"
+                                      IsEnabled="{Binding FileSlaAvailable}"/>
+                            <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0"
+                                       Text="Calculated SLA uses the targets above and the business hours. The file's flag is only available when an SLA column is mapped, and covers resolution only."/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <Grid Grid.Row="3" Margin="0,16,0,0">
+            <TextBlock Text="{Binding Validation}" Foreground="{StaticResource WarnBrush}" VerticalAlignment="Center" TextWrapping="Wrap"
+                       Margin="0,0,200,0"/>
+            <Button Content="Build report" Command="{Binding BuildCommand}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right"/>
+        </Grid>
+    </Grid>
+</UserControl>

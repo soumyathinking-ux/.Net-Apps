@@ -1,0 +1,178 @@
+<UserControl x:Class="ItilReportBuilder.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:oxy="http://oxyplot.org/wpf">
+    <UserControl.Resources>
+        <Style x:Key="RightCell" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Padding" Value="0,0,6,0"/>
+        </Style>
+    </UserControl.Resources>
+    <DockPanel>
+        <!-- Header with exports -->
+        <Border DockPanel.Dock="Top" Background="White" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="28,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Muted}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Change settings" Command="{Binding ChangeSettingsCommand}" Margin="0,0,16,0"/>
+                        <Button Content="Export HTML" Command="{Binding ExportHtmlCommand}" Margin="0,0,8,0"/>
+                        <Button Content="Export Excel" Command="{Binding ExportExcelCommand}" Margin="0,0,8,0"/>
+                        <Button Content="Export PDF" Command="{Binding ExportPdfCommand}" Style="{StaticResource PrimaryButton}"/>
+                    </StackPanel>
+                    <CheckBox Content="Open the file after saving" IsChecked="{Binding OpenAfterExport}" HorizontalAlignment="Right"
+                              Margin="0,8,0,0" FontSize="12"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="28,20,28,28">
+
+                <!-- KPI tiles -->
+                <ItemsControl ItemsSource="{Binding Tiles}" IsTabStop="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Margin="0,0,12,12" ToolTip="{Binding Definition}" Padding="0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Background="{Binding StatusBrush}" CornerRadius="8,0,0,8"/>
+                                    <StackPanel Grid.Column="1" Margin="14,12,14,12">
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Muted}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Value}" FontSize="26" FontWeight="SemiBold" Margin="0,2,0,0"
+                                                   Foreground="{StaticResource InkBrush}"/>
+                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource Muted}" FontSize="11"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0"
+                                                    Visibility="{Binding HasStatus, Converter={StaticResource BoolToVisibility}}">
+                                            <TextBlock Text="{Binding StatusIcon}" Foreground="{Binding StatusBrush}" FontWeight="Bold" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding StatusText}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Highlights -->
+                <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="Summary" Style="{StaticResource SectionTitle}"/>
+                        <ItemsControl ItemsSource="{Binding Highlights}" IsTabStop="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <BulletDecorator Margin="0,2">
+                                        <BulletDecorator.Bullet>
+                                            <Ellipse Width="5" Height="5" Fill="{StaticResource AccentBrush}" Margin="0,0,8,0"/>
+                                        </BulletDecorator.Bullet>
+                                        <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                    </BulletDecorator>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Charts -->
+                <ItemsControl ItemsSource="{Binding Charts}" IsTabStop="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Title}" Style="{StaticResource SectionTitle}" Margin="0"/>
+                                    <TextBlock Text="{Binding Caption}" Style="{StaticResource Muted}" Margin="0,0,0,6"/>
+                                    <oxy:PlotView Model="{Binding Model}" Height="260" Background="Transparent"
+                                                  AutomationProperties.Name="{Binding Title}"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- SLA by priority -->
+                <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="SLA by priority" Style="{StaticResource SectionTitle}"/>
+                        <DataGrid ItemsSource="{Binding SlaByPriority}" AutoGenerateColumns="False" IsReadOnly="True"
+                                  AutomationProperties.Name="SLA by priority">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Priority" Binding="{Binding Priority}" Width="*"/>
+                                <DataGridTextColumn Header="Response target" Binding="{Binding ResponseTarget}" Width="120"/>
+                                <DataGridTextColumn Header="Resolution target" Binding="{Binding ResolutionTarget}" Width="130"/>
+                                <DataGridTextColumn Header="Opened" Binding="{Binding Opened, StringFormat=#\,0}" Width="80" ElementStyle="{StaticResource RightCell}"/>
+                                <DataGridTextColumn Header="Resolved" Binding="{Binding Resolved, StringFormat=#\,0}" Width="80" ElementStyle="{StaticResource RightCell}"/>
+                                <DataGridTextColumn Header="Response SLA" Binding="{Binding ResponseSla}" Width="100" ElementStyle="{StaticResource RightCell}"/>
+                                <DataGridTextColumn Header="Resolution SLA" Binding="{Binding ResolutionSla}" Width="110" ElementStyle="{StaticResource RightCell}"/>
+                                <DataGridTextColumn Header="Median to resolve" Binding="{Binding Mttr}" Width="120" ElementStyle="{StaticResource RightCell}"/>
+                                <DataGridTextColumn Header="Open past target" Binding="{Binding OpenPastTarget}" Width="120" ElementStyle="{StaticResource RightCell}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Breakdowns -->
+                <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="Breakdowns" Style="{StaticResource SectionTitle}"/>
+                        <TabControl ItemsSource="{Binding Breakdowns}" BorderBrush="{StaticResource LineBrush}">
+                            <TabControl.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{Binding Dimension}"/></DataTemplate>
+                            </TabControl.ItemTemplate>
+                            <TabControl.ContentTemplate>
+                                <DataTemplate>
+                                    <DataGrid ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True" MaxHeight="420"
+                                              BorderThickness="0">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                                            <DataGridTextColumn Header="Opened" Binding="{Binding Opened, StringFormat=#\,0}" Width="80" ElementStyle="{StaticResource RightCell}"/>
+                                            <DataGridTextColumn Header="Share" Binding="{Binding Share}" Width="70" ElementStyle="{StaticResource RightCell}"/>
+                                            <DataGridTextColumn Header="Resolved" Binding="{Binding Resolved, StringFormat=#\,0}" Width="80" ElementStyle="{StaticResource RightCell}"/>
+                                            <DataGridTextColumn Header="Open at end" Binding="{Binding Backlog, StringFormat=#\,0}" Width="90" ElementStyle="{StaticResource RightCell}"/>
+                                            <DataGridTextColumn Header="Median to resolve" Binding="{Binding Mttr}" Width="120" ElementStyle="{StaticResource RightCell}"/>
+                                            <DataGridTextColumn Header="Resolution SLA" Binding="{Binding ResolutionSla}" Width="110" ElementStyle="{StaticResource RightCell}"/>
+                                            <DataGridTextColumn Header="Response SLA" Binding="{Binding ResponseSla}" Width="100" ElementStyle="{StaticResource RightCell}"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </DataTemplate>
+                            </TabControl.ContentTemplate>
+                        </TabControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Data quality -->
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="Data quality" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="{Binding QualitySummary}" Style="{StaticResource Muted}" Margin="0,0,0,8"/>
+                        <DataGrid ItemsSource="{Binding QualityIssues}" AutoGenerateColumns="False" IsReadOnly="True"
+                                  AutomationProperties.Name="Data quality issues">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="80"/>
+                                <DataGridTextColumn Header="Issue" Binding="{Binding Message}" Width="*"/>
+                                <DataGridTextColumn Header="Rows" Binding="{Binding Count, StringFormat=#\,0}" Width="70" ElementStyle="{StaticResource RightCell}"/>
+                                <DataGridTextColumn Header="Example row numbers" Binding="{Binding Rows}" Width="200"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Text="{Binding LastExport}" Style="{StaticResource Muted}" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

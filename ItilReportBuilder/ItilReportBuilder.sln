@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{14193DDA-6489-4EAB-A880-6BD5F3B0CDA8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ItilReportBuilder.Core", "src\ItilReportBuilder.Core\ItilReportBuilder.Core.csproj", "{36D407A1-5BFF-4125-BB38-C37403D59F8A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ItilReportBuilder.App", "src\ItilReportBuilder.App\ItilReportBuilder.App.csproj", "{07149292-A750-40D5-BEA7-9031C5238D66}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ItilReportBuilder.Cli", "src\ItilReportBuilder.Cli\ItilReportBuilder.Cli.csproj", "{0315485E-82CF-41A1-B748-914BA2488C89}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{4B1E31FD-220C-4C89-958F-8321AD22A38D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ItilReportBuilder.Core.Tests", "tests\ItilReportBuilder.Core.Tests\ItilReportBuilder.Core.Tests.csproj", "{D4332AB4-1597-436B-B817-82048C82DAD5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{36D407A1-5BFF-4125-BB38-C37403D59F8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36D407A1-5BFF-4125-BB38-C37403D59F8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36D407A1-5BFF-4125-BB38-C37403D59F8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36D407A1-5BFF-4125-BB38-C37403D59F8A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{07149292-A750-40D5-BEA7-9031C5238D66}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{07149292-A750-40D5-BEA7-9031C5238D66}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{07149292-A750-40D5-BEA7-9031C5238D66}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{07149292-A750-40D5-BEA7-9031C5238D66}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0315485E-82CF-41A1-B748-914BA2488C89}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0315485E-82CF-41A1-B748-914BA2488C89}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0315485E-82CF-41A1-B748-914BA2488C89}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0315485E-82CF-41A1-B748-914BA2488C89}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D4332AB4-1597-436B-B817-82048C82DAD5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D4332AB4-1597-436B-B817-82048C82DAD5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D4332AB4-1597-436B-B817-82048C82DAD5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D4332AB4-1597-436B-B817-82048C82DAD5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{36D407A1-5BFF-4125-BB38-C37403D59F8A} = {14193DDA-6489-4EAB-A880-6BD5F3B0CDA8}
+		{07149292-A750-40D5-BEA7-9031C5238D66} = {14193DDA-6489-4EAB-A880-6BD5F3B0CDA8}
+		{0315485E-82CF-41A1-B748-914BA2488C89} = {14193DDA-6489-4EAB-A880-6BD5F3B0CDA8}
+		{D4332AB4-1597-436B-B817-82048C82DAD5} = {4B1E31FD-220C-4C89-958F-8321AD22A38D}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,72 @@
+<UserControl x:Class="ItilReportBuilder.App.Views.ImportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="28,24,28,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Import an incident export" Style="{StaticResource PageTitle}"/>
+        <TextBlock Grid.Row="1" Style="{StaticResource PageIntro}"
+                   Text="Use a CSV or Excel export from ServiceNow, Jira Service Management, Freshservice or any ITSM tool. One row per incident with a header row. The file is read on this computer and never uploaded."/>
+
+        <!-- Drop zone -->
+        <Border Grid.Row="2" x:Name="DropZone" AllowDrop="True" Drop="OnDrop" DragOver="OnDragOver" DragLeave="OnDragLeave"
+                Background="White" BorderBrush="#B8C4D6" BorderThickness="1.5" CornerRadius="10" Padding="24,22">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Width="48" Height="48" CornerRadius="10" Background="{StaticResource AccentLightBrush}">
+                    <TextBlock Text="⇪" FontSize="24" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
+                    <TextBlock Text="Drop a .csv or .xlsx file here" FontSize="15" FontWeight="SemiBold"/>
+                    <TextBlock Text="or browse for one. No file to hand? Load the fictional sample to try it out." Style="{StaticResource Muted}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Load sample data" Command="{Binding LoadSampleCommand}" Margin="0,0,8,0"/>
+                    <Button Content="Browse…" Command="{Binding BrowseCommand}" Style="{StaticResource PrimaryButton}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Preview -->
+        <Border Grid.Row="3" Style="{StaticResource Card}" Margin="0,16,0,0" Padding="0"
+                Visibility="{Binding HasTable, Converter={StaticResource BoolToVisibility}}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="16,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{Binding FileName}" Style="{StaticResource SectionTitle}" Margin="0"/>
+                        <TextBlock Text="{Binding Summary}" Style="{StaticResource Muted}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"
+                                Visibility="{Binding HasSheets, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="Sheet" Style="{StaticResource FieldLabel}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox ItemsSource="{Binding SheetNames}" SelectedItem="{Binding SelectedSheet}" MinWidth="160"
+                                  AutomationProperties.Name="Worksheet"/>
+                    </StackPanel>
+                </Grid>
+                <DataGrid ItemsSource="{Binding Preview}" AutoGenerateColumns="True" IsReadOnly="True"
+                          AutoGeneratingColumn="OnAutoGeneratingColumn" BorderThickness="0,1,0,0"
+                          EnableRowVirtualization="True" EnableColumnVirtualization="True"
+                          AutomationProperties.Name="File preview"/>
+            </DockPanel>
+        </Border>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0"
+                    Visibility="{Binding HasTable, Converter={StaticResource BoolToVisibility}}">
+            <Button Content="Next: map columns" Command="{Binding ContinueCommand}" Style="{StaticResource PrimaryButton}"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
