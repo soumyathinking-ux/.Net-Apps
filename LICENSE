@@ -12,7 +12,7 @@ any part of it, in whole or in part, for any purpose, without the copyright
 holder's prior written permission.
 
 Third-party libraries used by these apps (such as CsvHelper, ClosedXML,
-QuestPDF, CommunityToolkit.Mvvm, OxyPlot and xUnit) remain under their own
+QuestPDF, CommunityToolkit.Mvvm, OxyPlot, WPF UI, Parquet.Net and xUnit) remain under their own
 licences.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR

@@ -1,0 +1,22 @@
+<Application x:Class="DataProfiler.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:local="clr-namespace:DataProfiler.App"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemesDictionary Theme="Light" />
+                <ui:ControlsDictionary />
+                <!-- Index 2 is swapped between Light.xaml and Dark.xaml by ThemeService. -->
+                <ResourceDictionary Source="Themes/Light.xaml" />
+                <ResourceDictionary Source="Themes/Glass.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVis" />
+            <local:HasValueToVisibilityConverter x:Key="HasValue" />
+            <local:HasValueToVisibilityConverter x:Key="NoValue" Invert="True" />
+            <local:NavEnabledConverter x:Key="NavEnabled" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

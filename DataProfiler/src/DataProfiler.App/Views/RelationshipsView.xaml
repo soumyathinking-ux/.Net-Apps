@@ -1,0 +1,93 @@
+<UserControl x:Class="DataProfiler.App.Views.RelationshipsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:oxy="http://oxyplot.org/wpf"
+             xmlns:c="clr-namespace:DataProfiler.App.Controls">
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <StackPanel>
+            <DockPanel Margin="0,12,0,20">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <ui:Button Content="HTML report" Appearance="Primary" Icon="{ui:SymbolIcon DocumentData24}" Command="{Binding ExportHtmlCommand}" Margin="0,0,8,0" />
+                    <ui:Button Content="Excel" Icon="{ui:SymbolIcon DocumentTable24}" Command="{Binding ExportExcelCommand}" Margin="0,0,8,0" />
+                    <ui:Button Content="JSON" Icon="{ui:SymbolIcon Code24}" Command="{Binding ExportJsonCommand}" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Eyebrow}" Text="RELATIONSHIPS" />
+                    <TextBlock Style="{StaticResource H1}" Text="How the columns move together" Margin="0,4,0,2" />
+                    <TextBlock Style="{StaticResource Caption}" Text="Correlation between number columns, and how much each category explains a measure. Related is not the same as caused." TextWrapping="Wrap" />
+                </StackPanel>
+            </DockPanel>
+            <ContentControl Style="{StaticResource GlassCardStrong}" Visibility="{Binding HasHeatmap, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H3}" Text="Correlation map" />
+                    <TextBlock Style="{StaticResource Caption}" Text="Blue moves together, orange moves in opposite directions. Deeper colour means a stronger link." Margin="0,2,0,12" />
+                    <ItemsControl ItemsSource="{Binding HeatCells}" HorizontalAlignment="Left">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="{Binding DataContext.HeatColumns, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="96" Height="44" Margin="2" CornerRadius="6" Background="{Binding Fill}" ToolTip="{Binding Tooltip}">
+                                    <TextBlock Text="{Binding Text}" Foreground="{Binding Foreground}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" Margin="4,0" />
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ContentControl>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ContentControl Grid.Column="0" Style="{StaticResource GlassCard}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource H3}" Text="Strongest number pairs" Margin="0,0,0,12" />
+                        <TextBlock Text="No two number columns move together much." Style="{StaticResource Caption}"
+                                   Visibility="{Binding CorrelationItems, Converter={StaticResource NoValue}}" />
+                        <ItemsControl ItemsSource="{Binding CorrelationItems}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,12">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding ShareText}" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}" />
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimary}" />
+                                        </DockPanel>
+                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,2,0,4" />
+                                        <ProgressBar Value="{Binding Percent, Mode=OneWay}" Maximum="100" Height="4" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ContentControl>
+                <ContentControl Grid.Column="2" Style="{StaticResource GlassCard}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource H3}" Text="Categories that shape a measure" Margin="0,0,0,12" />
+                        <TextBlock Text="No category makes a big difference to any measure." Style="{StaticResource Caption}"
+                                   Visibility="{Binding EffectItems, Converter={StaticResource NoValue}}" />
+                        <ItemsControl ItemsSource="{Binding EffectItems}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,12">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding ShareText}" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}" />
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimary}" />
+                                        </DockPanel>
+                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,2,0,4" />
+                                        <ProgressBar Value="{Binding Percent, Mode=OneWay}" Maximum="100" Height="4" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ContentControl>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,2944 @@
+{
+  "Source": "sales-messy.csv",
+  "Format": "CSV",
+  "ProfiledAt": "2026-12-14T16:08:54.61661+00:00",
+  "Elapsed": "00:00:00.5813647",
+  "Rows": 6914,
+  "TotalRows": 6914,
+  "IsSampled": false,
+  "ColumnCount": 13,
+  "Columns": [
+    {
+      "Name": "Order ID",
+      "Index": 0,
+      "Kind": "Text",
+      "Role": "Identifier",
+      "Rows": 6914,
+      "Missing": 0,
+      "Placeholders": 0,
+      "PlaceholderExamples": [],
+      "Present": 6914,
+      "MissingShare": 0,
+      "Distinct": 6869,
+      "UniqueShare": 0.9934914665895285,
+      "Invalid": 0,
+      "InvalidExamples": [],
+      "DuplicateIds": 45,
+      "NumberLikeShare": 0,
+      "Currency": null,
+      "TopValues": [
+        {
+          "Value": "SO-100034",
+          "Count": 2,
+          "Share": 0.0002892681515765114
+        },
+        {
+          "Value": "SO-100184",
+          "Count": 2,
+          "Share": 0.0002892681515765114
+        },
+        {
+          "Value": "SO-100556",
+          "Count": 2,
+          "Share": 0.0002892681515765114
+        },
+        {
+          "Value": "SO-100810",
+          "Count": 2,
+          "Share": 0.0002892681515765114
+        },
+        {
+          "Value": "SO-101122",
+          "Count": 2,
+          "Share": 0.0002892681515765114
+        },
+        {
+          "Value": "SO-101299",
+          "Count": 2,
+          "Share": 0.0002892681515765114
+        },
+        {
+          "Value": "SO-101308",
+          "Count": 2,
+          "Share": 0.0002892681515765114
+        },
+        {
+          "Value": "SO-101834",
+          "Count": 2,
+          "Share": 0.0002892681515765114
+        },
+        {
+          "Value": "SO-101914",
+          "Count": 2,
+          "Share": 0.0002892681515765114
+        },
+        {
+          "Value": "SO-102076",
+          "Count": 2,
+          "Share": 0.0002892681515765114
+        },
+        {
+          "Value": "SO-102221",
+          "Count": 2,
+          "Share": 0.0002892681515765114
+        },
+        {
+          "Value": "SO-102300",
+          "Count": 2,
+          "Share": 0.0002892681515765114
+        }
+      ],
+      "Numeric": null,
+      "Dates": null,
+      "Text": {
+        "MinLength": 9,
+        "MaxLength": 9,
+        "AvgLength": 9,
+        "LeadingTrailingSpaces": 0,
+        "Variants": [],
+        "VariantRows": 0
+      },
+      "TypeLabel": "Identifier",
+      "IsMeasure": false,
+      "IsCategory": false,
+      "IsDate": false
+    },
+    {
+      "Name": "Order Date",
+      "Index": 1,
+      "Kind": "Date",
+      "Role": "Date",
+      "Rows": 6914,
+      "Missing": 0,
+      "Placeholders": 0,
+      "PlaceholderExamples": [],
+      "Present": 6914,
+      "MissingShare": 0,
+      "Distinct": 690,
+      "UniqueShare": 0.09979751229389644,
+      "Invalid": 0,
+      "InvalidExamples": [],
+      "DuplicateIds": 0,
+      "NumberLikeShare": 0,
+      "Currency": null,
+      "TopValues": [
+        {
+          "Value": "2026-11-13",
+          "Count": 30,
+          "Share": 0.004339022273647671
+        },
+        {
+          "Value": "2026-11-02",
+          "Count": 25,
+          "Share": 0.003615851894706393
+        },
+        {
+          "Value": "2026-11-01",
+          "Count": 24,
+          "Share": 0.0034712178189181373
+        },
+        {
+          "Value": "2026-09-30",
+          "Count": 23,
+          "Share": 0.0033265837431298816
+        },
+        {
+          "Value": "2026-11-08",
+          "Count": 23,
+          "Share": 0.0033265837431298816
+        },
+        {
+          "Value": "2026-11-11",
+          "Count": 23,
+          "Share": 0.0033265837431298816
+        },
+        {
+          "Value": "2026-11-18",
+          "Count": 23,
+          "Share": 0.0033265837431298816
+        },
+        {
+          "Value": "2026-10-17",
+          "Count": 22,
+          "Share": 0.003181949667341626
+        },
+        {
+          "Value": "2026-11-09",
+          "Count": 22,
+          "Share": 0.003181949667341626
+        },
+        {
+          "Value": "2025-12-18",
+          "Count": 21,
+          "Share": 0.00303731559155337
+        },
+        {
+          "Value": "2026-04-02",
+          "Count": 21,
+          "Share": 0.00303731559155337
+        },
+        {
+          "Value": "2026-04-16",
+          "Count": 21,
+          "Share": 0.00303731559155337
+        }
+      ],
+      "Numeric": null,
+      "Dates": {
+        "Min": "2025-01-01T00:00:00",
+        "Max": "2027-10-04T00:00:00",
+        "SpanDays": 1006,
+        "HasTime": false,
+        "FutureCount": 3,
+        "VeryOldCount": 0,
+        "WeekendShare": 0.28232571593867517,
+        "OrderUsed": 1,
+        "OrderAmbiguous": false,
+        "OrderMixed": false,
+        "HasNumericDates": true,
+        "CoreMin": "2025-01-01T00:00:00",
+        "CoreMax": "2026-11-18T00:00:00",
+        "ByMonth": [
+          {
+            "Month": "2025-01-01T00:00:00",
+            "Count": 238
+          },
+          {
+            "Month": "2025-02-01T00:00:00",
+            "Count": 242
+          },
+          {
+            "Month": "2025-03-01T00:00:00",
+            "Count": 249
+          },
+          {
+            "Month": "2025-04-01T00:00:00",
+            "Count": 255
+          },
+          {
+            "Month": "2025-05-01T00:00:00",
+            "Count": 261
+          },
+          {
+            "Month": "2025-06-01T00:00:00",
+            "Count": 268
+          },
+          {
+            "Month": "2025-07-01T00:00:00",
+            "Count": 272
+          },
+          {
+            "Month": "2025-08-01T00:00:00",
+            "Count": 280
+          },
+          {
+            "Month": "2025-09-01T00:00:00",
+            "Count": 287
+          },
+          {
+            "Month": "2025-10-01T00:00:00",
+            "Count": 293
+          },
+          {
+            "Month": "2025-11-01T00:00:00",
+            "Count": 297
+          },
+          {
+            "Month": "2025-12-01T00:00:00",
+            "Count": 301
+          },
+          {
+            "Month": "2026-01-01T00:00:00",
+            "Count": 310
+          },
+          {
+            "Month": "2026-02-01T00:00:00",
+            "Count": 315
+          },
+          {
+            "Month": "2026-03-01T00:00:00",
+            "Count": 245
+          },
+          {
+            "Month": "2026-04-01T00:00:00",
+            "Count": 328
+          },
+          {
+            "Month": "2026-05-01T00:00:00",
+            "Count": 336
+          },
+          {
+            "Month": "2026-06-01T00:00:00",
+            "Count": 340
+          },
+          {
+            "Month": "2026-07-01T00:00:00",
+            "Count": 348
+          },
+          {
+            "Month": "2026-08-01T00:00:00",
+            "Count": 352
+          },
+          {
+            "Month": "2026-09-01T00:00:00",
+            "Count": 358
+          },
+          {
+            "Month": "2026-10-01T00:00:00",
+            "Count": 366
+          },
+          {
+            "Month": "2026-11-01T00:00:00",
+            "Count": 370
+          }
+        ],
+        "EmptyMonths": []
+      },
+      "Text": null,
+      "TypeLabel": "Date",
+      "IsMeasure": false,
+      "IsCategory": false,
+      "IsDate": true
+    },
+    {
+      "Name": "Customer",
+      "Index": 2,
+      "Kind": "Text",
+      "Role": "Category",
+      "Rows": 6914,
+      "Missing": 0,
+      "Placeholders": 0,
+      "PlaceholderExamples": [],
+      "Present": 6914,
+      "MissingShare": 0,
+      "Distinct": 60,
+      "UniqueShare": 0.008678044547295342,
+      "Invalid": 0,
+      "InvalidExamples": [],
+      "DuplicateIds": 0,
+      "NumberLikeShare": 0,
+      "Currency": null,
+      "TopValues": [
+        {
+          "Value": "Deodar Logistics 01",
+          "Count": 1066,
+          "Share": 0.1541799247902806
+        },
+        {
+          "Value": "Gulmohar Traders 02",
+          "Count": 385,
+          "Share": 0.05568411917847845
+        },
+        {
+          "Value": "Deodar Foods 03",
+          "Count": 317,
+          "Share": 0.04584900202487706
+        },
+        {
+          "Value": "Aster Logistics 04",
+          "Count": 265,
+          "Share": 0.038328030083887764
+        },
+        {
+          "Value": "Ixora Logistics 05",
+          "Count": 232,
+          "Share": 0.033555105582875326
+        },
+        {
+          "Value": "Elm Logistics 06",
+          "Count": 191,
+          "Share": 0.027625108475556843
+        },
+        {
+          "Value": "Elm Traders 07",
+          "Count": 175,
+          "Share": 0.025310963262944748
+        },
+        {
+          "Value": "Ixora Retail 08",
+          "Count": 174,
+          "Share": 0.025166329187156493
+        },
+        {
+          "Value": "Ixora Retail 09",
+          "Count": 174,
+          "Share": 0.025166329187156493
+        },
+        {
+          "Value": "Deodar Traders 13",
+          "Count": 143,
+          "Share": 0.020682672837720566
+        },
+        {
+          "Value": "Jasmine Traders 14",
+          "Count": 135,
+          "Share": 0.01952560023141452
+        },
+        {
+          "Value": "Banyan Retail 12",
+          "Count": 129,
+          "Share": 0.01865779577668499
+        }
+      ],
+      "Numeric": null,
+      "Dates": null,
+      "Text": {
+        "MinLength": 12,
+        "MaxLength": 21,
+        "AvgLength": 16.81588082152155,
+        "LeadingTrailingSpaces": 0,
+        "Variants": [],
+        "VariantRows": 0
+      },
+      "TypeLabel": "Category",
+      "IsMeasure": false,
+      "IsCategory": true,
+      "IsDate": false
+    },
+    {
+      "Name": "Region",
+      "Index": 3,
+      "Kind": "Text",
+      "Role": "Category",
+      "Rows": 6914,
+      "Missing": 0,
+      "Placeholders": 0,
+      "PlaceholderExamples": [],
+      "Present": 6914,
+      "MissingShare": 0,
+      "Distinct": 12,
+      "UniqueShare": 0.0017356089094590686,
+      "Invalid": 0,
+      "InvalidExamples": [],
+      "DuplicateIds": 0,
+      "NumberLikeShare": 0,
+      "Currency": null,
+      "TopValues": [
+        {
+          "Value": "West",
+          "Count": 1693,
+          "Share": 0.24486549030951693
+        },
+        {
+          "Value": "North",
+          "Count": 1665,
+          "Share": 0.24081573618744576
+        },
+        {
+          "Value": "South",
+          "Count": 1665,
+          "Share": 0.24081573618744576
+        },
+        {
+          "Value": "East",
+          "Count": 1600,
+          "Share": 0.23141452126120915
+        },
+        {
+          "Value": "east",
+          "Count": 50,
+          "Share": 0.007231703789412786
+        },
+        {
+          "Value": "west",
+          "Count": 48,
+          "Share": 0.0069424356378362745
+        },
+        {
+          "Value": "south",
+          "Count": 44,
+          "Share": 0.006363899334683252
+        },
+        {
+          "Value": "EAST",
+          "Count": 35,
+          "Share": 0.00506219265258895
+        },
+        {
+          "Value": "north",
+          "Count": 31,
+          "Share": 0.004483656349435927
+        },
+        {
+          "Value": "SOUTH",
+          "Count": 30,
+          "Share": 0.004339022273647671
+        },
+        {
+          "Value": "NORTH",
+          "Count": 29,
+          "Share": 0.004194388197859416
+        },
+        {
+          "Value": "WEST",
+          "Count": 24,
+          "Share": 0.0034712178189181373
+        }
+      ],
+      "Numeric": null,
+      "Dates": null,
+      "Text": {
+        "MinLength": 4,
+        "MaxLength": 5,
+        "AvgLength": 4.501012438530518,
+        "LeadingTrailingSpaces": 173,
+        "Variants": [
+          {
+            "Canonical": "East",
+            "Spellings": [
+              "East",
+              "east ",
+              "EAST"
+            ],
+            "Rows": 85
+          },
+          {
+            "Canonical": "South",
+            "Spellings": [
+              "South",
+              "south ",
+              "SOUTH"
+            ],
+            "Rows": 74
+          },
+          {
+            "Canonical": "West",
+            "Spellings": [
+              "West",
+              "west ",
+              "WEST"
+            ],
+            "Rows": 72
+          },
+          {
+            "Canonical": "North",
+            "Spellings": [
+              "North",
+              "north ",
+              "NORTH"
+            ],
+            "Rows": 60
+          }
+        ],
+        "VariantRows": 291
+      },
+      "TypeLabel": "Category",
+      "IsMeasure": false,
+      "IsCategory": true,
+      "IsDate": false
+    },
+    {
+      "Name": "Product",
+      "Index": 4,
+      "Kind": "Text",
+      "Role": "Category",
+      "Rows": 6914,
+      "Missing": 0,
+      "Placeholders": 0,
+      "PlaceholderExamples": [],
+      "Present": 6914,
+      "MissingShare": 0,
+      "Distinct": 12,
+      "UniqueShare": 0.0017356089094590686,
+      "Invalid": 0,
+      "InvalidExamples": [],
+      "DuplicateIds": 0,
+      "NumberLikeShare": 0,
+      "Currency": null,
+      "TopValues": [
+        {
+          "Value": "Laptop Pro 14",
+          "Count": 1499,
+          "Share": 0.21680647960659533
+        },
+        {
+          "Value": "Laptop Air 13",
+          "Count": 764,
+          "Share": 0.11050043390222737
+        },
+        {
+          "Value": "Desktop Tower",
+          "Count": 665,
+          "Share": 0.09618166039919004
+        },
+        {
+          "Value": "27\" Monitor",
+          "Count": 602,
+          "Share": 0.08706971362452993
+        },
+        {
+          "Value": "24\" Monitor",
+          "Count": 506,
+          "Share": 0.07318484234885739
+        },
+        {
+          "Value": "Wireless Mouse",
+          "Count": 498,
+          "Share": 0.07202776974255135
+        },
+        {
+          "Value": "Mechanical Keyboard",
+          "Count": 477,
+          "Share": 0.06899045415099797
+        },
+        {
+          "Value": "Noise-cancelling Headset",
+          "Count": 409,
+          "Share": 0.059155336997396585
+        },
+        {
+          "Value": "USB-C Dock",
+          "Count": 405,
+          "Share": 0.058576800694243564
+        },
+        {
+          "Value": "Office Chair",
+          "Count": 397,
+          "Share": 0.057419728087937515
+        },
+        {
+          "Value": "Conference Speaker",
+          "Count": 382,
+          "Share": 0.055250216951113686
+        },
+        {
+          "Value": "Standing Desk",
+          "Count": 310,
+          "Share": 0.04483656349435927
+        }
+      ],
+      "Numeric": null,
+      "Dates": null,
+      "Text": {
+        "MinLength": 10,
+        "MaxLength": 24,
+        "AvgLength": 13.859271044258028,
+        "LeadingTrailingSpaces": 0,
+        "Variants": [],
+        "VariantRows": 0
+      },
+      "TypeLabel": "Category",
+      "IsMeasure": false,
+      "IsCategory": true,
+      "IsDate": false
+    },
+    {
+      "Name": "Category",
+      "Index": 5,
+      "Kind": "Text",
+      "Role": "Category",
+      "Rows": 6914,
+      "Missing": 0,
+      "Placeholders": 0,
+      "PlaceholderExamples": [],
+      "Present": 6914,
+      "MissingShare": 0,
+      "Distinct": 5,
+      "UniqueShare": 0.0007231703789412786,
+      "Invalid": 0,
+      "InvalidExamples": [],
+      "DuplicateIds": 0,
+      "NumberLikeShare": 0,
+      "Currency": null,
+      "TopValues": [
+        {
+          "Value": "Computers",
+          "Count": 2928,
+          "Share": 0.42348857390801276
+        },
+        {
+          "Value": "Accessories",
+          "Count": 1380,
+          "Share": 0.19959502458779288
+        },
+        {
+          "Value": "Displays",
+          "Count": 1108,
+          "Share": 0.16025455597338734
+        },
+        {
+          "Value": "Audio",
+          "Count": 791,
+          "Share": 0.11440555394851026
+        },
+        {
+          "Value": "Furniture",
+          "Count": 707,
+          "Share": 0.1022562915822968
+        }
+      ],
+      "Numeric": null,
+      "Dates": null,
+      "Text": {
+        "MinLength": 5,
+        "MaxLength": 11,
+        "AvgLength": 8.781313277408158,
+        "LeadingTrailingSpaces": 0,
+        "Variants": [],
+        "VariantRows": 0
+      },
+      "TypeLabel": "Category",
+      "IsMeasure": false,
+      "IsCategory": true,
+      "IsDate": false
+    },
+    {
+      "Name": "Quantity",
+      "Index": 6,
+      "Kind": "Number",
+      "Role": "Measure",
+      "Rows": 6914,
+      "Missing": 0,
+      "Placeholders": 0,
+      "PlaceholderExamples": [],
+      "Present": 6914,
+      "MissingShare": 0,
+      "Distinct": 32,
+      "UniqueShare": 0.0046282904252241824,
+      "Invalid": 0,
+      "InvalidExamples": [],
+      "DuplicateIds": 0,
+      "NumberLikeShare": 1,
+      "Currency": null,
+      "TopValues": [
+        {
+          "Value": "1",
+          "Count": 1423,
+          "Share": 0.20581428984668787
+        },
+        {
+          "Value": "2",
+          "Count": 1301,
+          "Share": 0.18816893260052067
+        },
+        {
+          "Value": "3",
+          "Count": 1079,
+          "Share": 0.15606016777552792
+        },
+        {
+          "Value": "4",
+          "Count": 604,
+          "Share": 0.08735898177610645
+        },
+        {
+          "Value": "5",
+          "Count": 448,
+          "Share": 0.06479606595313855
+        },
+        {
+          "Value": "6",
+          "Count": 375,
+          "Share": 0.05423777842059589
+        },
+        {
+          "Value": "7",
+          "Count": 363,
+          "Share": 0.05250216951113682
+        },
+        {
+          "Value": "8",
+          "Count": 322,
+          "Share": 0.04657217240381834
+        },
+        {
+          "Value": "9",
+          "Count": 226,
+          "Share": 0.032687301128145795
+        },
+        {
+          "Value": "10",
+          "Count": 164,
+          "Share": 0.023719988429273937
+        },
+        {
+          "Value": "11",
+          "Count": 114,
+          "Share": 0.016488284639861153
+        },
+        {
+          "Value": "-1",
+          "Count": 89,
+          "Share": 0.012872432745154759
+        }
+      ],
+      "Numeric": {
+        "Min": -15,
+        "Max": 17,
+        "Mean": 3.4832224472085622,
+        "Median": 3,
+        "StdDev": 3.3992824738720175,
+        "Q1": 1,
+        "Q3": 5,
+        "Sum": 24083,
+        "Skewness": 0.043253601029282926,
+        "Zeros": 0,
+        "Negatives": 389,
+        "AllIntegers": true,
+        "LowerFence": -5,
+        "UpperFence": 11,
+        "Outliers": 206,
+        "ExtremeOutliers": 9,
+        "OutlierExamples": [
+          -15,
+          -14,
+          -14,
+          -13,
+          -13
+        ],
+        "Histogram": [
+          {
+            "Lower": -11,
+            "Upper": -11,
+            "Count": 3
+          },
+          {
+            "Lower": -10,
+            "Upper": -10,
+            "Count": 8
+          },
+          {
+            "Lower": -9,
+            "Upper": -9,
+            "Count": 12
+          },
+          {
+            "Lower": -8,
+            "Upper": -8,
+            "Count": 13
+          },
+          {
+            "Lower": -7,
+            "Upper": -7,
+            "Count": 30
+          },
+          {
+            "Lower": -6,
+            "Upper": -6,
+            "Count": 25
+          },
+          {
+            "Lower": -5,
+            "Upper": -5,
+            "Count": 16
+          },
+          {
+            "Lower": -4,
+            "Upper": -4,
+            "Count": 40
+          },
+          {
+            "Lower": -3,
+            "Upper": -3,
+            "Count": 59
+          },
+          {
+            "Lower": -2,
+            "Upper": -2,
+            "Count": 85
+          },
+          {
+            "Lower": -1,
+            "Upper": -1,
+            "Count": 89
+          },
+          {
+            "Lower": 0,
+            "Upper": 0,
+            "Count": 0
+          },
+          {
+            "Lower": 1,
+            "Upper": 1,
+            "Count": 1423
+          },
+          {
+            "Lower": 2,
+            "Upper": 2,
+            "Count": 1301
+          },
+          {
+            "Lower": 3,
+            "Upper": 3,
+            "Count": 1079
+          },
+          {
+            "Lower": 4,
+            "Upper": 4,
+            "Count": 604
+          },
+          {
+            "Lower": 5,
+            "Upper": 5,
+            "Count": 448
+          },
+          {
+            "Lower": 6,
+            "Upper": 6,
+            "Count": 375
+          },
+          {
+            "Lower": 7,
+            "Upper": 7,
+            "Count": 363
+          },
+          {
+            "Lower": 8,
+            "Upper": 8,
+            "Count": 322
+          },
+          {
+            "Lower": 9,
+            "Upper": 9,
+            "Count": 226
+          },
+          {
+            "Lower": 10,
+            "Upper": 10,
+            "Count": 164
+          },
+          {
+            "Lower": 11,
+            "Upper": 11,
+            "Count": 114
+          },
+          {
+            "Lower": 12,
+            "Upper": 12,
+            "Count": 58
+          },
+          {
+            "Lower": 13,
+            "Upper": 13,
+            "Count": 30
+          },
+          {
+            "Lower": 14,
+            "Upper": 14,
+            "Count": 10
+          },
+          {
+            "Lower": 15,
+            "Upper": 15,
+            "Count": 6
+          },
+          {
+            "Lower": 16,
+            "Upper": 16,
+            "Count": 1
+          },
+          {
+            "Lower": 17,
+            "Upper": 17,
+            "Count": 1
+          }
+        ]
+      },
+      "Dates": null,
+      "Text": null,
+      "TypeLabel": "Number",
+      "IsMeasure": true,
+      "IsCategory": false,
+      "IsDate": false
+    },
+    {
+      "Name": "Unit Price",
+      "Index": 7,
+      "Kind": "Number",
+      "Role": "Currency",
+      "Rows": 6914,
+      "Missing": 0,
+      "Placeholders": 0,
+      "PlaceholderExamples": [],
+      "Present": 6914,
+      "MissingShare": 0,
+      "Distinct": 6850,
+      "UniqueShare": 0.9907434191495517,
+      "Invalid": 0,
+      "InvalidExamples": [],
+      "DuplicateIds": 0,
+      "NumberLikeShare": 1,
+      "Currency": "₹",
+      "TopValues": [
+        {
+          "Value": "4,118",
+          "Count": 5,
+          "Share": 0.0007231703789412786
+        },
+        {
+          "Value": "11,249",
+          "Count": 4,
+          "Share": 0.0005785363031530228
+        },
+        {
+          "Value": "13,960",
+          "Count": 4,
+          "Share": 0.0005785363031530228
+        },
+        {
+          "Value": "4,012",
+          "Count": 4,
+          "Share": 0.0005785363031530228
+        },
+        {
+          "Value": "4,027",
+          "Count": 4,
+          "Share": 0.0005785363031530228
+        },
+        {
+          "Value": "4,050",
+          "Count": 4,
+          "Share": 0.0005785363031530228
+        },
+        {
+          "Value": "4,217",
+          "Count": 4,
+          "Share": 0.0005785363031530228
+        },
+        {
+          "Value": "4,255",
+          "Count": 4,
+          "Share": 0.0005785363031530228
+        },
+        {
+          "Value": "4,259",
+          "Count": 4,
+          "Share": 0.0005785363031530228
+        },
+        {
+          "Value": "4,370",
+          "Count": 4,
+          "Share": 0.0005785363031530228
+        },
+        {
+          "Value": "8,568",
+          "Count": 4,
+          "Share": 0.0005785363031530228
+        },
+        {
+          "Value": "8,778",
+          "Count": 4,
+          "Share": 0.0005785363031530228
+        }
+      ],
+      "Numeric": {
+        "Min": 855.63,
+        "Max": 81892.6,
+        "Mean": 36479.51383714207,
+        "Median": 21216.260000000002,
+        "StdDev": 28840.877648285325,
+        "Q1": 11896.872500000001,
+        "Q3": 63031.05,
+        "Sum": 252219358.67000028,
+        "Skewness": 0.33410090068991977,
+        "Zeros": 0,
+        "Negatives": 0,
+        "AllIntegers": false,
+        "LowerFence": -64804.39375000002,
+        "UpperFence": 139732.31625000003,
+        "Outliers": 0,
+        "ExtremeOutliers": 0,
+        "OutlierExamples": [],
+        "Histogram": [
+          {
+            "Lower": 855.63,
+            "Upper": 5920.440625,
+            "Count": 975
+          },
+          {
+            "Lower": 5920.440625,
+            "Upper": 10985.25125,
+            "Count": 433
+          },
+          {
+            "Lower": 10985.25125,
+            "Upper": 16050.061875,
+            "Count": 1361
+          },
+          {
+            "Lower": 16050.061875,
+            "Upper": 21114.8725,
+            "Count": 657
+          },
+          {
+            "Lower": 21114.8725,
+            "Upper": 26179.683125,
+            "Count": 250
+          },
+          {
+            "Lower": 26179.683125,
+            "Upper": 31244.49375,
+            "Count": 80
+          },
+          {
+            "Lower": 31244.49375,
+            "Upper": 36309.304375,
+            "Count": 230
+          },
+          {
+            "Lower": 36309.304375,
+            "Upper": 41374.115,
+            "Count": 0
+          },
+          {
+            "Lower": 41374.115,
+            "Upper": 46438.925624999996,
+            "Count": 0
+          },
+          {
+            "Lower": 46438.925624999996,
+            "Upper": 51503.736249999994,
+            "Count": 30
+          },
+          {
+            "Lower": 51503.736249999994,
+            "Upper": 56568.546875,
+            "Count": 625
+          },
+          {
+            "Lower": 56568.546875,
+            "Upper": 61633.3575,
+            "Count": 372
+          },
+          {
+            "Lower": 61633.3575,
+            "Upper": 66698.16812500001,
+            "Count": 402
+          },
+          {
+            "Lower": 66698.16812500001,
+            "Upper": 71762.97875000001,
+            "Count": 0
+          },
+          {
+            "Lower": 71762.97875000001,
+            "Upper": 76827.78937500001,
+            "Count": 514
+          },
+          {
+            "Lower": 76827.78937500001,
+            "Upper": 81892.6,
+            "Count": 985
+          }
+        ]
+      },
+      "Dates": null,
+      "Text": null,
+      "TypeLabel": "Amount",
+      "IsMeasure": true,
+      "IsCategory": false,
+      "IsDate": false
+    },
+    {
+      "Name": "Discount %",
+      "Index": 8,
+      "Kind": "Number",
+      "Role": "Percentage",
+      "Rows": 6914,
+      "Missing": 0,
+      "Placeholders": 0,
+      "PlaceholderExamples": [],
+      "Present": 6914,
+      "MissingShare": 0,
+      "Distinct": 5,
+      "UniqueShare": 0.0007231703789412786,
+      "Invalid": 0,
+      "InvalidExamples": [],
+      "DuplicateIds": 0,
+      "NumberLikeShare": 1,
+      "Currency": null,
+      "TopValues": [
+        {
+          "Value": "0",
+          "Count": 2611,
+          "Share": 0.3776395718831357
+        },
+        {
+          "Value": "5",
+          "Count": 1778,
+          "Share": 0.25715938675151867
+        },
+        {
+          "Value": "15",
+          "Count": 856,
+          "Share": 0.12380676887474688
+        },
+        {
+          "Value": "10",
+          "Count": 851,
+          "Share": 0.12308359849580561
+        },
+        {
+          "Value": "12.5",
+          "Count": 818,
+          "Share": 0.11831067399479317
+        }
+      ],
+      "Numeric": {
+        "Min": 0,
+        "Max": 15,
+        "Mean": 5.852617876771768,
+        "Median": 5,
+        "StdDev": 5.552588005816522,
+        "Q1": 0,
+        "Q3": 10,
+        "Sum": 40465,
+        "Skewness": 0.3646722952960029,
+        "Zeros": 2611,
+        "Negatives": 0,
+        "AllIntegers": false,
+        "LowerFence": -15,
+        "UpperFence": 25,
+        "Outliers": 0,
+        "ExtremeOutliers": 0,
+        "OutlierExamples": [],
+        "Histogram": [
+          {
+            "Lower": 0,
+            "Upper": 3,
+            "Count": 2611
+          },
+          {
+            "Lower": 3,
+            "Upper": 6,
+            "Count": 1778
+          },
+          {
+            "Lower": 6,
+            "Upper": 9,
+            "Count": 0
+          },
+          {
+            "Lower": 9,
+            "Upper": 12,
+            "Count": 851
+          },
+          {
+            "Lower": 12,
+            "Upper": 15,
+            "Count": 1674
+          }
+        ]
+      },
+      "Dates": null,
+      "Text": null,
+      "TypeLabel": "Percentage",
+      "IsMeasure": true,
+      "IsCategory": false,
+      "IsDate": false
+    },
+    {
+      "Name": "Amount",
+      "Index": 9,
+      "Kind": "Number",
+      "Role": "Currency",
+      "Rows": 6914,
+      "Missing": 13,
+      "Placeholders": 13,
+      "PlaceholderExamples": [
+        "TBC",
+        "N/A"
+      ],
+      "Present": 6901,
+      "MissingShare": 0.0018802429852473243,
+      "Distinct": 6849,
+      "UniqueShare": 0.9924648601651934,
+      "Invalid": 9,
+      "InvalidExamples": [
+        "pending",
+        "twelve thousand"
+      ],
+      "DuplicateIds": 0,
+      "NumberLikeShare": 0.9986958411824374,
+      "Currency": "₹",
+      "TopValues": [
+        {
+          "Value": "twelve thousand",
+          "Count": 5,
+          "Share": 0.0007245326764237067
+        },
+        {
+          "Value": "pending",
+          "Count": 4,
+          "Share": 0.0005796261411389654
+        },
+        {
+          "Value": "42,991",
+          "Count": 3,
+          "Share": 0.000434719605854224
+        },
+        {
+          "Value": "5,418",
+          "Count": 3,
+          "Share": 0.000434719605854224
+        },
+        {
+          "Value": "70,172",
+          "Count": 3,
+          "Share": 0.000434719605854224
+        },
+        {
+          "Value": "1,687",
+          "Count": 2,
+          "Share": 0.0002898130705694827
+        },
+        {
+          "Value": "1,763",
+          "Count": 2,
+          "Share": 0.0002898130705694827
+        },
+        {
+          "Value": "1,856",
+          "Count": 2,
+          "Share": 0.0002898130705694827
+        },
+        {
+          "Value": "10,203",
+          "Count": 2,
+          "Share": 0.0002898130705694827
+        },
+        {
+          "Value": "101,390",
+          "Count": 2,
+          "Share": 0.0002898130705694827
+        },
+        {
+          "Value": "101,644",
+          "Count": 2,
+          "Share": 0.0002898130705694827
+        },
+        {
+          "Value": "103,117",
+          "Count": 2,
+          "Share": 0.0002898130705694827
+        }
+      ],
+      "Numeric": {
+        "Min": -397265.61,
+        "Max": 15542336.53,
+        "Mean": 87692.73572692988,
+        "Median": 67133.58,
+        "StdDev": 296662.5342334579,
+        "Q1": 32244.7225,
+        "Q3": 121463.7675,
+        "Sum": 604378334.6300007,
+        "Skewness": 35.24409424440009,
+        "Zeros": 0,
+        "Negatives": 387,
+        "AllIntegers": false,
+        "LowerFence": -101583.845,
+        "UpperFence": 255292.33500000002,
+        "Outliers": 283,
+        "ExtremeOutliers": 28,
+        "OutlierExamples": [
+          15542336.53,
+          9502012.89,
+          8732077.52,
+          8582478.07,
+          7096416.51
+        ],
+        "Histogram": [
+          {
+            "Lower": -234512.51,
+            "Upper": -213755.86000000002,
+            "Count": 7
+          },
+          {
+            "Lower": -213755.86000000002,
+            "Upper": -192999.21000000002,
+            "Count": 6
+          },
+          {
+            "Lower": -192999.21000000002,
+            "Upper": -172242.56,
+            "Count": 4
+          },
+          {
+            "Lower": -172242.56,
+            "Upper": -151485.91,
+            "Count": 12
+          },
+          {
+            "Lower": -151485.91,
+            "Upper": -130729.26000000001,
+            "Count": 31
+          },
+          {
+            "Lower": -130729.26000000001,
+            "Upper": -109972.61,
+            "Count": 27
+          },
+          {
+            "Lower": -109972.61,
+            "Upper": -89215.95999999999,
+            "Count": 37
+          },
+          {
+            "Lower": -89215.95999999999,
+            "Upper": -68459.31,
+            "Count": 65
+          },
+          {
+            "Lower": -68459.31,
+            "Upper": -47702.66,
+            "Count": 65
+          },
+          {
+            "Lower": -47702.66,
+            "Upper": -26946.01000000001,
+            "Count": 48
+          },
+          {
+            "Lower": -26946.01000000001,
+            "Upper": -6189.359999999986,
+            "Count": 50
+          },
+          {
+            "Lower": -6189.359999999986,
+            "Upper": 14567.290000000008,
+            "Count": 691
+          },
+          {
+            "Lower": 14567.290000000008,
+            "Upper": 35323.94,
+            "Count": 779
+          },
+          {
+            "Lower": 35323.94,
+            "Upper": 56080.590000000026,
+            "Count": 948
+          },
+          {
+            "Lower": 56080.590000000026,
+            "Upper": 76837.23999999999,
+            "Count": 1159
+          },
+          {
+            "Lower": 76837.23999999999,
+            "Upper": 97593.89000000001,
+            "Count": 634
+          },
+          {
+            "Lower": 97593.89000000001,
+            "Upper": 118350.54000000004,
+            "Count": 520
+          },
+          {
+            "Lower": 118350.54000000004,
+            "Upper": 139107.19,
+            "Count": 374
+          },
+          {
+            "Lower": 139107.19,
+            "Upper": 159863.84000000003,
+            "Count": 488
+          },
+          {
+            "Lower": 159863.84000000003,
+            "Upper": 180620.49,
+            "Count": 216
+          },
+          {
+            "Lower": 180620.49,
+            "Upper": 201377.14,
+            "Count": 138
+          },
+          {
+            "Lower": 201377.14,
+            "Upper": 222133.79000000004,
+            "Count": 175
+          },
+          {
+            "Lower": 222133.79000000004,
+            "Upper": 242890.44,
+            "Count": 204
+          },
+          {
+            "Lower": 242890.44,
+            "Upper": 263647.09,
+            "Count": 41
+          },
+          {
+            "Lower": 263647.09,
+            "Upper": 284403.74000000005,
+            "Count": 44
+          },
+          {
+            "Lower": 284403.74000000005,
+            "Upper": 305160.39,
+            "Count": 37
+          },
+          {
+            "Lower": 305160.39,
+            "Upper": 325917.04000000004,
+            "Count": 39
+          },
+          {
+            "Lower": 325917.04000000004,
+            "Upper": 346673.69000000006,
+            "Count": 12
+          },
+          {
+            "Lower": 346673.69000000006,
+            "Upper": 367430.3400000001,
+            "Count": 2
+          },
+          {
+            "Lower": 367430.3400000001,
+            "Upper": 388186.99,
+            "Count": 11
+          }
+        ]
+      },
+      "Dates": null,
+      "Text": null,
+      "TypeLabel": "Amount",
+      "IsMeasure": true,
+      "IsCategory": false,
+      "IsDate": false
+    },
+    {
+      "Name": "Sales Rep",
+      "Index": 10,
+      "Kind": "Text",
+      "Role": "Category",
+      "Rows": 6914,
+      "Missing": 841,
+      "Placeholders": 0,
+      "PlaceholderExamples": [],
+      "Present": 6073,
+      "MissingShare": 0.12163725773792305,
+      "Distinct": 6,
+      "UniqueShare": 0.0009879795817553103,
+      "Invalid": 0,
+      "InvalidExamples": [],
+      "DuplicateIds": 0,
+      "NumberLikeShare": 0,
+      "Currency": null,
+      "TopValues": [
+        {
+          "Value": "Ananya Rao",
+          "Count": 1041,
+          "Share": 0.17141445743454636
+        },
+        {
+          "Value": "Meera Iyer",
+          "Count": 1039,
+          "Share": 0.17108513090729457
+        },
+        {
+          "Value": "Vikram Shah",
+          "Count": 1026,
+          "Share": 0.16894450848015807
+        },
+        {
+          "Value": "Rohan Das",
+          "Count": 1006,
+          "Share": 0.16565124320764038
+        },
+        {
+          "Value": "Arjun Mehta",
+          "Count": 995,
+          "Share": 0.16383994730775564
+        },
+        {
+          "Value": "Priya Nair",
+          "Count": 966,
+          "Share": 0.15906471266260497
+        }
+      ],
+      "Numeric": null,
+      "Dates": null,
+      "Text": {
+        "MinLength": 9,
+        "MaxLength": 11,
+        "AvgLength": 10.167133212580273,
+        "LeadingTrailingSpaces": 0,
+        "Variants": [],
+        "VariantRows": 0
+      },
+      "TypeLabel": "Category",
+      "IsMeasure": false,
+      "IsCategory": true,
+      "IsDate": false
+    },
+    {
+      "Name": "Customer Email",
+      "Index": 11,
+      "Kind": "Text",
+      "Role": "Email",
+      "Rows": 6914,
+      "Missing": 393,
+      "Placeholders": 250,
+      "PlaceholderExamples": [
+        "-",
+        "N/A"
+      ],
+      "Present": 6521,
+      "MissingShare": 0.056841191784784494,
+      "Distinct": 60,
+      "UniqueShare": 0.00920104278484895,
+      "Invalid": 0,
+      "InvalidExamples": [],
+      "DuplicateIds": 0,
+      "NumberLikeShare": 0,
+      "Currency": null,
+      "TopValues": [
+        {
+          "Value": "buyer01@example.com",
+          "Count": 989,
+          "Share": 0.15166385523692685
+        },
+        {
+          "Value": "buyer02@example.com",
+          "Count": 368,
+          "Share": 0.05643306241374022
+        },
+        {
+          "Value": "buyer03@example.com",
+          "Count": 298,
+          "Share": 0.04569851249808311
+        },
+        {
+          "Value": "buyer04@example.com",
+          "Count": 249,
+          "Share": 0.03818432755712314
+        },
+        {
+          "Value": "buyer05@example.com",
+          "Count": 222,
+          "Share": 0.03404385830394111
+        },
+        {
+          "Value": "buyer06@example.com",
+          "Count": 185,
+          "Share": 0.028369881919950928
+        },
+        {
+          "Value": "buyer07@example.com",
+          "Count": 171,
+          "Share": 0.026222971936819505
+        },
+        {
+          "Value": "buyer09@example.com",
+          "Count": 166,
+          "Share": 0.025456218371415425
+        },
+        {
+          "Value": "buyer08@example.com",
+          "Count": 164,
+          "Share": 0.025149516945253796
+        },
+        {
+          "Value": "buyer13@example.com",
+          "Count": 132,
+          "Share": 0.020242294126667688
+        },
+        {
+          "Value": "buyer14@example.com",
+          "Count": 127,
+          "Share": 0.01947554056126361
+        },
+        {
+          "Value": "buyer10@example.com",
+          "Count": 121,
+          "Share": 0.018555436282778715
+        }
+      ],
+      "Numeric": null,
+      "Dates": null,
+      "Text": {
+        "MinLength": 19,
+        "MaxLength": 19,
+        "AvgLength": 19,
+        "LeadingTrailingSpaces": 0,
+        "Variants": [],
+        "VariantRows": 0
+      },
+      "TypeLabel": "Email",
+      "IsMeasure": false,
+      "IsCategory": false,
+      "IsDate": false
+    },
+    {
+      "Name": "Status",
+      "Index": 12,
+      "Kind": "Text",
+      "Role": "Category",
+      "Rows": 6914,
+      "Missing": 0,
+      "Placeholders": 0,
+      "PlaceholderExamples": [],
+      "Present": 6914,
+      "MissingShare": 0,
+      "Distinct": 4,
+      "UniqueShare": 0.0005785363031530228,
+      "Invalid": 0,
+      "InvalidExamples": [],
+      "DuplicateIds": 0,
+      "NumberLikeShare": 0,
+      "Currency": null,
+      "TopValues": [
+        {
+          "Value": "Delivered",
+          "Count": 4027,
+          "Share": 0.5824414231993058
+        },
+        {
+          "Value": "Shipped",
+          "Count": 1045,
+          "Share": 0.1511426091987272
+        },
+        {
+          "Value": "Cancelled",
+          "Count": 923,
+          "Share": 0.13349725195256001
+        },
+        {
+          "Value": "Returned",
+          "Count": 919,
+          "Share": 0.132918715649407
+        }
+      ],
+      "Numeric": null,
+      "Dates": null,
+      "Text": {
+        "MinLength": 7,
+        "MaxLength": 9,
+        "AvgLength": 8.56479606595314,
+        "LeadingTrailingSpaces": 0,
+        "Variants": [],
+        "VariantRows": 0
+      },
+      "TypeLabel": "Category",
+      "IsMeasure": false,
+      "IsCategory": true,
+      "IsDate": false
+    }
+  ],
+  "DuplicateRows": 45,
+  "DuplicateRowExamples": [
+    1319,
+    1847,
+    2235,
+    2767,
+    2995,
+    3082,
+    3548,
+    3598,
+    3853,
+    3897
+  ],
+  "EmptyColumns": 0,
+  "CompletenessShare": 0.986126254422465,
+  "Quality": {
+    "Overall": 73.2,
+    "Completeness": 0.986126254422465,
+    "Validity": 0.9997395607257574,
+    "Uniqueness": 0.9934914665895285,
+    "Consistency": 0.9938191131328822,
+    "IssuePenalty": 26,
+    "Grade": "Fair"
+  },
+  "KeyCandidates": [],
+  "Correlations": [
+    {
+      "ColumnA": "Quantity",
+      "ColumnB": "Unit Price",
+      "R": -0.4370476805536424,
+      "Pairs": 6914,
+      "Strength": "weak"
+    },
+    {
+      "ColumnA": "Unit Price",
+      "ColumnB": "Amount",
+      "R": 0.14212351745700982,
+      "Pairs": 6892,
+      "Strength": "negligible"
+    },
+    {
+      "ColumnA": "Quantity",
+      "ColumnB": "Amount",
+      "R": 0.08233756115636089,
+      "Pairs": 6892,
+      "Strength": "negligible"
+    },
+    {
+      "ColumnA": "Discount %",
+      "ColumnB": "Amount",
+      "R": -0.030636687095800932,
+      "Pairs": 6892,
+      "Strength": "negligible"
+    },
+    {
+      "ColumnA": "Quantity",
+      "ColumnB": "Discount %",
+      "R": -0.0061395349714484255,
+      "Pairs": 6914,
+      "Strength": "negligible"
+    },
+    {
+      "ColumnA": "Unit Price",
+      "ColumnB": "Discount %",
+      "R": 0.002797367397455706,
+      "Pairs": 6914,
+      "Strength": "negligible"
+    }
+  ],
+  "CategoryEffects": [
+    {
+      "Category": "Product",
+      "Measure": "Unit Price",
+      "EtaSquared": 0.9979048013713312,
+      "HighestGroup": "Laptop Pro 14",
+      "HighestMean": 78011.313682455,
+      "LowestGroup": "Wireless Mouse",
+      "LowestMean": 900.1600803212856,
+      "Groups": 12
+    },
+    {
+      "Category": "Category",
+      "Measure": "Unit Price",
+      "EtaSquared": 0.9289014058798617,
+      "HighestGroup": "Computers",
+      "HighestMean": 68339.41445013664,
+      "LowestGroup": "Accessories",
+      "LowestMean": 4351.093195652176,
+      "Groups": 5
+    },
+    {
+      "Category": "Product",
+      "Measure": "Quantity",
+      "EtaSquared": 0.2727514771599772,
+      "HighestGroup": "Mechanical Keyboard",
+      "HighestMean": 5.888888888888889,
+      "LowestGroup": "Laptop Air 13",
+      "LowestMean": 1.869109947643979,
+      "Groups": 12
+    },
+    {
+      "Category": "Category",
+      "Measure": "Quantity",
+      "EtaSquared": 0.2115363378957784,
+      "HighestGroup": "Accessories",
+      "HighestMean": 5.605072463768116,
+      "LowestGroup": "Computers",
+      "LowestMean": 1.8954918032786885,
+      "Groups": 5
+    },
+    {
+      "Category": "Status",
+      "Measure": "Quantity",
+      "EtaSquared": 0.12266174802932062,
+      "HighestGroup": "Shipped",
+      "HighestMean": 3.9760765550239237,
+      "LowestGroup": "Returned",
+      "LowestMean": 0.4428726877040261,
+      "Groups": 4
+    }
+  ],
+  "Trends": [
+    {
+      "DateColumn": "Order Date",
+      "Measure": "Amount",
+      "Aggregation": "Sum",
+      "Currency": "₹",
+      "IsPercent": false,
+      "Points": [
+        {
+          "Month": "2025-01-01T00:00:00",
+          "Value": 18793077.90000001,
+          "Rows": 237
+        },
+        {
+          "Month": "2025-02-01T00:00:00",
+          "Value": 17086908.800000004,
+          "Rows": 241
+        },
+        {
+          "Month": "2025-03-01T00:00:00",
+          "Value": 19281497.810000002,
+          "Rows": 247
+        },
+        {
+          "Month": "2025-04-01T00:00:00",
+          "Value": 21586497.919999998,
+          "Rows": 252
+        },
+        {
+          "Month": "2025-05-01T00:00:00",
+          "Value": 20347324.289999995,
+          "Rows": 260
+        },
+        {
+          "Month": "2025-06-01T00:00:00",
+          "Value": 21396796.060000002,
+          "Rows": 267
+        },
+        {
+          "Month": "2025-07-01T00:00:00",
+          "Value": 17870069.270000003,
+          "Rows": 272
+        },
+        {
+          "Month": "2025-08-01T00:00:00",
+          "Value": 20235121.109999996,
+          "Rows": 280
+        },
+        {
+          "Month": "2025-09-01T00:00:00",
+          "Value": 24643064.289999995,
+          "Rows": 287
+        },
+        {
+          "Month": "2025-10-01T00:00:00",
+          "Value": 24255172.730000015,
+          "Rows": 292
+        },
+        {
+          "Month": "2025-11-01T00:00:00",
+          "Value": 24913038.99,
+          "Rows": 296
+        },
+        {
+          "Month": "2025-12-01T00:00:00",
+          "Value": 25376667.230000008,
+          "Rows": 299
+        },
+        {
+          "Month": "2026-01-01T00:00:00",
+          "Value": 31089972.09,
+          "Rows": 309
+        },
+        {
+          "Month": "2026-02-01T00:00:00",
+          "Value": 27360993.420000013,
+          "Rows": 314
+        },
+        {
+          "Month": "2026-03-01T00:00:00",
+          "Value": 18495129.399999995,
+          "Rows": 245
+        },
+        {
+          "Month": "2026-04-01T00:00:00",
+          "Value": 27661989.970000014,
+          "Rows": 326
+        },
+        {
+          "Month": "2026-05-01T00:00:00",
+          "Value": 28075223.629999995,
+          "Rows": 336
+        },
+        {
+          "Month": "2026-06-01T00:00:00",
+          "Value": 27107959.740000002,
+          "Rows": 337
+        },
+        {
+          "Month": "2026-07-01T00:00:00",
+          "Value": 24711412.379999988,
+          "Rows": 348
+        },
+        {
+          "Month": "2026-08-01T00:00:00",
+          "Value": 29290074.94999999,
+          "Rows": 349
+        },
+        {
+          "Month": "2026-09-01T00:00:00",
+          "Value": 27761775.510000005,
+          "Rows": 357
+        },
+        {
+          "Month": "2026-10-01T00:00:00",
+          "Value": 28578286.709999997,
+          "Rows": 364
+        },
+        {
+          "Month": "2026-11-01T00:00:00",
+          "Value": 29058008.84999999,
+          "Rows": 369
+        }
+      ],
+      "LastMonthPartial": true,
+      "MonthlyGrowth": 0.02119186539076627,
+      "BiggestDrop": {
+        "Month": "2026-03-01T00:00:00",
+        "Before": 27360993.420000013,
+        "After": 18495129.399999995,
+        "ChangeShare": -0.32403297219169513,
+        "Drivers": [
+          {
+            "Category": "Region",
+            "Group": "East",
+            "Before": 7425120.54,
+            "After": 985363.9499999998,
+            "Change": -6439756.59,
+            "ShareOfChange": 0.7263540897393537
+          },
+          {
+            "Category": "Region",
+            "Group": "South",
+            "Before": 7690549.830000001,
+            "After": 5792218.130000002,
+            "Change": -1898331.6999999993,
+            "ShareOfChange": 0.21411694288539238
+          },
+          {
+            "Category": "Region",
+            "Group": "West",
+            "Before": 5932780.619999998,
+            "After": 5630831.51,
+            "Change": -301949.1099999985,
+            "ShareOfChange": 0.034057493924884025
+          }
+        ]
+      },
+      "BiggestRise": {
+        "Month": "2026-04-01T00:00:00",
+        "Before": 18495129.399999995,
+        "After": 27661989.970000014,
+        "ChangeShare": 0.49563646578217624,
+        "Drivers": [
+          {
+            "Category": "Category",
+            "Group": "Computers",
+            "Before": 12430810.47,
+            "After": 18778385.720000014,
+            "Change": 6347575.250000013,
+            "ShareOfChange": 0.6924481071276947
+          },
+          {
+            "Category": "Category",
+            "Group": "Audio",
+            "Before": 1824790.8899999997,
+            "After": 2758246.74,
+            "Change": 933455.8500000006,
+            "ShareOfChange": 0.10182939326631414
+          },
+          {
+            "Category": "Category",
+            "Group": "Displays",
+            "Before": 2026904.38,
+            "After": 2913271.4999999995,
+            "Change": 886367.1199999996,
+            "ShareOfChange": 0.09669254956279953
+          }
+        ]
+      },
+      "ExtremesLeftOut": 5,
+      "Label": "Sum of Amount"
+    },
+    {
+      "DateColumn": "Order Date",
+      "Measure": "Unit Price",
+      "Aggregation": "Average",
+      "Currency": "₹",
+      "IsPercent": false,
+      "Points": [
+        {
+          "Month": "2025-01-01T00:00:00",
+          "Value": 36969.82668067224,
+          "Rows": 238
+        },
+        {
+          "Month": "2025-02-01T00:00:00",
+          "Value": 35556.31987603307,
+          "Rows": 242
+        },
+        {
+          "Month": "2025-03-01T00:00:00",
+          "Value": 36189.34028112448,
+          "Rows": 249
+        },
+        {
+          "Month": "2025-04-01T00:00:00",
+          "Value": 36650.90141176469,
+          "Rows": 255
+        },
+        {
+          "Month": "2025-05-01T00:00:00",
+          "Value": 37403.40567049811,
+          "Rows": 261
+        },
+        {
+          "Month": "2025-06-01T00:00:00",
+          "Value": 37009.228805970146,
+          "Rows": 268
+        },
+        {
+          "Month": "2025-07-01T00:00:00",
+          "Value": 35036.746911764705,
+          "Rows": 272
+        },
+        {
+          "Month": "2025-08-01T00:00:00",
+          "Value": 35094.83200000001,
+          "Rows": 280
+        },
+        {
+          "Month": "2025-09-01T00:00:00",
+          "Value": 36776.909790940765,
+          "Rows": 287
+        },
+        {
+          "Month": "2025-10-01T00:00:00",
+          "Value": 36004.909590443676,
+          "Rows": 293
+        },
+        {
+          "Month": "2025-11-01T00:00:00",
+          "Value": 37417.02299663301,
+          "Rows": 297
+        },
+        {
+          "Month": "2025-12-01T00:00:00",
+          "Value": 37655.50823920267,
+          "Rows": 301
+        },
+        {
+          "Month": "2026-01-01T00:00:00",
+          "Value": 35766.85238709675,
+          "Rows": 310
+        },
+        {
+          "Month": "2026-02-01T00:00:00",
+          "Value": 36458.993682539716,
+          "Rows": 315
+        },
+        {
+          "Month": "2026-03-01T00:00:00",
+          "Value": 37435.78628571428,
+          "Rows": 245
+        },
+        {
+          "Month": "2026-04-01T00:00:00",
+          "Value": 36780.89984756097,
+          "Rows": 328
+        },
+        {
+          "Month": "2026-05-01T00:00:00",
+          "Value": 35948.902083333334,
+          "Rows": 336
+        },
+        {
+          "Month": "2026-06-01T00:00:00",
+          "Value": 36819.65755882356,
+          "Rows": 340
+        },
+        {
+          "Month": "2026-07-01T00:00:00",
+          "Value": 34416.483390804584,
+          "Rows": 348
+        },
+        {
+          "Month": "2026-08-01T00:00:00",
+          "Value": 36441.975511363635,
+          "Rows": 352
+        },
+        {
+          "Month": "2026-09-01T00:00:00",
+          "Value": 36810.94946927372,
+          "Rows": 358
+        },
+        {
+          "Month": "2026-10-01T00:00:00",
+          "Value": 37823.9957377049,
+          "Rows": 366
+        },
+        {
+          "Month": "2026-11-01T00:00:00",
+          "Value": 36582.81710810808,
+          "Rows": 370
+        }
+      ],
+      "LastMonthPartial": true,
+      "MonthlyGrowth": 0.00036100538370996817,
+      "BiggestDrop": null,
+      "BiggestRise": null,
+      "ExtremesLeftOut": 0,
+      "Label": "Average of Unit Price"
+    },
+    {
+      "DateColumn": "Order Date",
+      "Measure": "Quantity",
+      "Aggregation": "Average",
+      "Currency": null,
+      "IsPercent": false,
+      "Points": [
+        {
+          "Month": "2025-01-01T00:00:00",
+          "Value": 3.2815126050420167,
+          "Rows": 238
+        },
+        {
+          "Month": "2025-02-01T00:00:00",
+          "Value": 3.256198347107438,
+          "Rows": 242
+        },
+        {
+          "Month": "2025-03-01T00:00:00",
+          "Value": 3.1847389558232932,
+          "Rows": 249
+        },
+        {
+          "Month": "2025-04-01T00:00:00",
+          "Value": 3.631372549019608,
+          "Rows": 255
+        },
+        {
+          "Month": "2025-05-01T00:00:00",
+          "Value": 3.413793103448276,
+          "Rows": 261
+        },
+        {
+          "Month": "2025-06-01T00:00:00",
+          "Value": 3.735074626865672,
+          "Rows": 268
+        },
+        {
+          "Month": "2025-07-01T00:00:00",
+          "Value": 2.886029411764706,
+          "Rows": 272
+        },
+        {
+          "Month": "2025-08-01T00:00:00",
+          "Value": 3.357142857142857,
+          "Rows": 280
+        },
+        {
+          "Month": "2025-09-01T00:00:00",
+          "Value": 3.56794425087108,
+          "Rows": 287
+        },
+        {
+          "Month": "2025-10-01T00:00:00",
+          "Value": 3.781569965870307,
+          "Rows": 293
+        },
+        {
+          "Month": "2025-11-01T00:00:00",
+          "Value": 3.612794612794613,
+          "Rows": 297
+        },
+        {
+          "Month": "2025-12-01T00:00:00",
+          "Value": 3.9368770764119603,
+          "Rows": 301
+        },
+        {
+          "Month": "2026-01-01T00:00:00",
+          "Value": 3.412903225806452,
+          "Rows": 310
+        },
+        {
+          "Month": "2026-02-01T00:00:00",
+          "Value": 3.6031746031746033,
+          "Rows": 315
+        },
+        {
+          "Month": "2026-03-01T00:00:00",
+          "Value": 3.526530612244898,
+          "Rows": 245
+        },
+        {
+          "Month": "2026-04-01T00:00:00",
+          "Value": 3.3536585365853657,
+          "Rows": 328
+        },
+        {
+          "Month": "2026-05-01T00:00:00",
+          "Value": 3.5357142857142856,
+          "Rows": 336
+        },
+        {
+          "Month": "2026-06-01T00:00:00",
+          "Value": 3.473529411764706,
+          "Rows": 340
+        },
+        {
+          "Month": "2026-07-01T00:00:00",
+          "Value": 3.410919540229885,
+          "Rows": 348
+        },
+        {
+          "Month": "2026-08-01T00:00:00",
+          "Value": 3.4943181818181817,
+          "Rows": 352
+        },
+        {
+          "Month": "2026-09-01T00:00:00",
+          "Value": 3.452513966480447,
+          "Rows": 358
+        },
+        {
+          "Month": "2026-10-01T00:00:00",
+          "Value": 3.4672131147540983,
+          "Rows": 366
+        },
+        {
+          "Month": "2026-11-01T00:00:00",
+          "Value": 3.610810810810811,
+          "Rows": 370
+        }
+      ],
+      "LastMonthPartial": true,
+      "MonthlyGrowth": 0.002107594958034502,
+      "BiggestDrop": {
+        "Month": "2025-07-01T00:00:00",
+        "Before": 3.735074626865672,
+        "After": 2.886029411764706,
+        "ChangeShare": -0.22731680084621259,
+        "Drivers": []
+      },
+      "BiggestRise": {
+        "Month": "2025-08-01T00:00:00",
+        "Before": 2.886029411764706,
+        "After": 3.357142857142857,
+        "ChangeShare": 0.16323930846223836,
+        "Drivers": []
+      },
+      "ExtremesLeftOut": 0,
+      "Label": "Average of Quantity"
+    },
+    {
+      "DateColumn": "Order Date",
+      "Measure": "Discount %",
+      "Aggregation": "Average",
+      "Currency": null,
+      "IsPercent": true,
+      "Points": [
+        {
+          "Month": "2025-01-01T00:00:00",
+          "Value": 5.714285714285714,
+          "Rows": 238
+        },
+        {
+          "Month": "2025-02-01T00:00:00",
+          "Value": 5.940082644628099,
+          "Rows": 242
+        },
+        {
+          "Month": "2025-03-01T00:00:00",
+          "Value": 5.170682730923695,
+          "Rows": 249
+        },
+        {
+          "Month": "2025-04-01T00:00:00",
+          "Value": 5.931372549019608,
+          "Rows": 255
+        },
+        {
+          "Month": "2025-05-01T00:00:00",
+          "Value": 6.0344827586206895,
+          "Rows": 261
+        },
+        {
+          "Month": "2025-06-01T00:00:00",
+          "Value": 5.895522388059701,
+          "Rows": 268
+        },
+        {
+          "Month": "2025-07-01T00:00:00",
+          "Value": 5.643382352941177,
+          "Rows": 272
+        },
+        {
+          "Month": "2025-08-01T00:00:00",
+          "Value": 6.169642857142857,
+          "Rows": 280
+        },
+        {
+          "Month": "2025-09-01T00:00:00",
+          "Value": 5.844947735191638,
+          "Rows": 287
+        },
+        {
+          "Month": "2025-10-01T00:00:00",
+          "Value": 6.1689419795221845,
+          "Rows": 293
+        },
+        {
+          "Month": "2025-11-01T00:00:00",
+          "Value": 5.555555555555555,
+          "Rows": 297
+        },
+        {
+          "Month": "2025-12-01T00:00:00",
+          "Value": 6.1544850498338874,
+          "Rows": 301
+        },
+        {
+          "Month": "2026-01-01T00:00:00",
+          "Value": 5.846774193548387,
+          "Rows": 310
+        },
+        {
+          "Month": "2026-02-01T00:00:00",
+          "Value": 6.682539682539683,
+          "Rows": 315
+        },
+        {
+          "Month": "2026-03-01T00:00:00",
+          "Value": 6.183673469387755,
+          "Rows": 245
+        },
+        {
+          "Month": "2026-04-01T00:00:00",
+          "Value": 5.426829268292683,
+          "Rows": 328
+        },
+        {
+          "Month": "2026-05-01T00:00:00",
+          "Value": 5.848214285714286,
+          "Rows": 336
+        },
+        {
+          "Month": "2026-06-01T00:00:00",
+          "Value": 6.088235294117647,
+          "Rows": 340
+        },
+        {
+          "Month": "2026-07-01T00:00:00",
+          "Value": 5.316091954022989,
+          "Rows": 348
+        },
+        {
+          "Month": "2026-08-01T00:00:00",
+          "Value": 5.213068181818182,
+          "Rows": 352
+        },
+        {
+          "Month": "2026-09-01T00:00:00",
+          "Value": 5.907821229050279,
+          "Rows": 358
+        },
+        {
+          "Month": "2026-10-01T00:00:00",
+          "Value": 6.045081967213115,
+          "Rows": 366
+        },
+        {
+          "Month": "2026-11-01T00:00:00",
+          "Value": 5.912162162162162,
+          "Rows": 370
+        }
+      ],
+      "LastMonthPartial": true,
+      "MonthlyGrowth": -2.5934019897748864E-06,
+      "BiggestDrop": {
+        "Month": "2025-03-01T00:00:00",
+        "Before": 5.940082644628099,
+        "After": 5.170682730923695,
+        "ChangeShare": -0.1295268028636283,
+        "Drivers": []
+      },
+      "BiggestRise": {
+        "Month": "2025-04-01T00:00:00",
+        "Before": 5.170682730923695,
+        "After": 5.931372549019608,
+        "ChangeShare": 0.1471159337521416,
+        "Drivers": []
+      },
+      "ExtremesLeftOut": 0,
+      "Label": "Average of Discount %"
+    },
+    {
+      "DateColumn": "Order Date",
+      "Measure": null,
+      "Aggregation": "Count",
+      "Currency": null,
+      "IsPercent": false,
+      "Points": [
+        {
+          "Month": "2025-01-01T00:00:00",
+          "Value": 238,
+          "Rows": 238
+        },
+        {
+          "Month": "2025-02-01T00:00:00",
+          "Value": 242,
+          "Rows": 242
+        },
+        {
+          "Month": "2025-03-01T00:00:00",
+          "Value": 249,
+          "Rows": 249
+        },
+        {
+          "Month": "2025-04-01T00:00:00",
+          "Value": 255,
+          "Rows": 255
+        },
+        {
+          "Month": "2025-05-01T00:00:00",
+          "Value": 261,
+          "Rows": 261
+        },
+        {
+          "Month": "2025-06-01T00:00:00",
+          "Value": 268,
+          "Rows": 268
+        },
+        {
+          "Month": "2025-07-01T00:00:00",
+          "Value": 272,
+          "Rows": 272
+        },
+        {
+          "Month": "2025-08-01T00:00:00",
+          "Value": 280,
+          "Rows": 280
+        },
+        {
+          "Month": "2025-09-01T00:00:00",
+          "Value": 287,
+          "Rows": 287
+        },
+        {
+          "Month": "2025-10-01T00:00:00",
+          "Value": 293,
+          "Rows": 293
+        },
+        {
+          "Month": "2025-11-01T00:00:00",
+          "Value": 297,
+          "Rows": 297
+        },
+        {
+          "Month": "2025-12-01T00:00:00",
+          "Value": 301,
+          "Rows": 301
+        },
+        {
+          "Month": "2026-01-01T00:00:00",
+          "Value": 310,
+          "Rows": 310
+        },
+        {
+          "Month": "2026-02-01T00:00:00",
+          "Value": 315,
+          "Rows": 315
+        },
+        {
+          "Month": "2026-03-01T00:00:00",
+          "Value": 245,
+          "Rows": 245
+        },
+        {
+          "Month": "2026-04-01T00:00:00",
+          "Value": 328,
+          "Rows": 328
+        },
+        {
+          "Month": "2026-05-01T00:00:00",
+          "Value": 336,
+          "Rows": 336
+        },
+        {
+          "Month": "2026-06-01T00:00:00",
+          "Value": 340,
+          "Rows": 340
+        },
+        {
+          "Month": "2026-07-01T00:00:00",
+          "Value": 348,
+          "Rows": 348
+        },
+        {
+          "Month": "2026-08-01T00:00:00",
+          "Value": 352,
+          "Rows": 352
+        },
+        {
+          "Month": "2026-09-01T00:00:00",
+          "Value": 358,
+          "Rows": 358
+        },
+        {
+          "Month": "2026-10-01T00:00:00",
+          "Value": 366,
+          "Rows": 366
+        },
+        {
+          "Month": "2026-11-01T00:00:00",
+          "Value": 370,
+          "Rows": 370
+        }
+      ],
+      "LastMonthPartial": true,
+      "MonthlyGrowth": 0.019498604597279843,
+      "BiggestDrop": {
+        "Month": "2026-03-01T00:00:00",
+        "Before": 315,
+        "After": 245,
+        "ChangeShare": -0.2222222222222222,
+        "Drivers": [
+          {
+            "Category": "Region",
+            "Group": "East",
+            "Before": 88,
+            "After": 13,
+            "Change": -75,
+            "ShareOfChange": 1.0714285714285714
+          },
+          {
+            "Category": "Region",
+            "Group": "South",
+            "Before": 82,
+            "After": 74,
+            "Change": -8,
+            "ShareOfChange": 0.11428571428571428
+          }
+        ]
+      },
+      "BiggestRise": {
+        "Month": "2026-04-01T00:00:00",
+        "Before": 245,
+        "After": 328,
+        "ChangeShare": 0.33877551020408164,
+        "Drivers": [
+          {
+            "Category": "Region",
+            "Group": "East",
+            "Before": 13,
+            "After": 74,
+            "Change": 61,
+            "ShareOfChange": 0.7349397590361446
+          },
+          {
+            "Category": "Region",
+            "Group": "West",
+            "Before": 75,
+            "After": 94,
+            "Change": 19,
+            "ShareOfChange": 0.2289156626506024
+          },
+          {
+            "Category": "Region",
+            "Group": "South",
+            "Before": 74,
+            "After": 92,
+            "Change": 18,
+            "ShareOfChange": 0.21686746987951808
+          }
+        ]
+      },
+      "ExtremesLeftOut": 0,
+      "Label": "Rows"
+    }
+  ],
+  "Charts": [
+    {
+      "Kind": "Line",
+      "Title": "Sum of Amount by month",
+      "Columns": [
+        "Order Date",
+        "Amount"
+      ],
+      "Reason": "A monthly line shows direction, seasonality and the months that need explaining."
+    },
+    {
+      "Kind": "Histogram",
+      "Title": "Spread of Quantity",
+      "Columns": [
+        "Quantity"
+      ],
+      "Reason": "Shows where most values sit and any odd spikes."
+    },
+    {
+      "Kind": "Histogram",
+      "Title": "Spread of Unit Price",
+      "Columns": [
+        "Unit Price"
+      ],
+      "Reason": "Shows where most values sit and any odd spikes."
+    },
+    {
+      "Kind": "Histogram",
+      "Title": "Spread of Discount %",
+      "Columns": [
+        "Discount %"
+      ],
+      "Reason": "Shows where most values sit and any odd spikes."
+    },
+    {
+      "Kind": "Bar",
+      "Title": "Rows by Region",
+      "Columns": [
+        "Region"
+      ],
+      "Reason": "A sorted bar chart compares the groups."
+    },
+    {
+      "Kind": "Bar",
+      "Title": "Rows by Product",
+      "Columns": [
+        "Product"
+      ],
+      "Reason": "A sorted bar chart compares the groups."
+    },
+    {
+      "Kind": "Donut",
+      "Title": "Rows by Category",
+      "Columns": [
+        "Category"
+      ],
+      "Reason": "Few groups: a donut shows the split at a glance."
+    }
+  ],
+  "Insights": [
+    {
+      "Severity": "Critical",
+      "Area": "Quality",
+      "Title": "Order ID repeats 45 times",
+      "Detail": "Order ID looks like a unique key, but 45 values appear more than once, e.g. \"SO-100034\" (2×).",
+      "Recommendation": "Check whether these are true duplicates or line items. Counting distinct IDs and counting rows will give different answers.",
+      "Columns": [
+        "Order ID"
+      ],
+      "Weight": 9,
+      "SeverityLabel": "Critical",
+      "AreaLabel": "Data quality"
+    },
+    {
+      "Severity": "Warning",
+      "Area": "Distribution",
+      "Title": "28 extreme values in Amount",
+      "Detail": "Values such as ₹1,55,42,337, ₹95,02,013, ₹87,32,078 sit far outside the normal range, the largest about 232× the typical value of ₹67,134.",
+      "Recommendation": "Check for typing errors such as extra zeros or a wrong unit before using totals.",
+      "Columns": [
+        "Amount"
+      ],
+      "Weight": 10,
+      "SeverityLabel": "Warning",
+      "AreaLabel": "Distribution"
+    },
+    {
+      "Severity": "Warning",
+      "Area": "Quality",
+      "Title": "45 rows are exact duplicates",
+      "Detail": "0.7% of rows repeat another row in every column. They add ₹44.92L to the total of Amount, which would be overstated by that much.",
+      "Recommendation": "Remove duplicates before you total anything, and find out whether the extract or the source system is doubling them.",
+      "Columns": [],
+      "Weight": 8.13017066820943,
+      "SeverityLabel": "Warning",
+      "AreaLabel": "Data quality"
+    },
+    {
+      "Severity": "Warning",
+      "Area": "Quality",
+      "Title": "Region spells the same value differently",
+      "Detail": "\"East\", \"east \", \"EAST\" are all \"East\". 291 rows use a non-standard spelling across 4 values.",
+      "Recommendation": "Group-bys will split these into separate rows. Standardise the spelling at source, or trim and fix case in Power Query.",
+      "Columns": [
+        "Region"
+      ],
+      "Weight": 8,
+      "SeverityLabel": "Warning",
+      "AreaLabel": "Data quality"
+    },
+    {
+      "Severity": "Warning",
+      "Area": "Quality",
+      "Title": "9 values in Amount aren't numbers",
+      "Detail": "Amount is an amount column, but 0.1% of its values don't read as numbers, e.g. \"pending\", \"twelve thousand\".",
+      "Recommendation": "These rows drop out of every sum and average. Correct them at source or convert them in Power Query before reporting.",
+      "Columns": [
+        "Amount"
+      ],
+      "Weight": 6.013041588175627,
+      "SeverityLabel": "Warning",
+      "AreaLabel": "Data quality"
+    },
+    {
+      "Severity": "Warning",
+      "Area": "Distribution",
+      "Title": "9 extreme values in Quantity",
+      "Detail": "Values such as -15, -14, -14 sit far outside the normal range, the largest about 5× the typical value of 3.",
+      "Recommendation": "Confirm these are real. If they are, report the median alongside the average.",
+      "Columns": [
+        "Quantity"
+      ],
+      "Weight": 5.25,
+      "SeverityLabel": "Warning",
+      "AreaLabel": "Distribution"
+    },
+    {
+      "Severity": "Warning",
+      "Area": "Quality",
+      "Title": "3 dates in Order Date are in the future",
+      "Detail": "The latest is 04 Oct 2027.",
+      "Recommendation": "Check for typing errors in the year, or for test records.",
+      "Columns": [
+        "Order Date"
+      ],
+      "Weight": 4,
+      "SeverityLabel": "Warning",
+      "AreaLabel": "Data quality"
+    },
+    {
+      "Severity": "Warning",
+      "Area": "Quality",
+      "Title": "Customer Email hides 250 blanks as text",
+      "Detail": "Values such as \"-\", \"N/A\" mean \"no value\" but look like data to Excel and Power BI.",
+      "Recommendation": "Replace them with true blanks at source so counts and filters behave.",
+      "Columns": [
+        "Customer Email"
+      ],
+      "Weight": 3,
+      "SeverityLabel": "Warning",
+      "AreaLabel": "Data quality"
+    },
+    {
+      "Severity": "Warning",
+      "Area": "Quality",
+      "Title": "12.2% of Sales Rep is missing",
+      "Detail": "841 rows have no Sales Rep.",
+      "Recommendation": "Decide whether a blank Sales Rep means \"unknown\" or \"not applicable\" and label it that way.",
+      "Columns": [
+        "Sales Rep"
+      ],
+      "Weight": 2.608186288689615,
+      "SeverityLabel": "Warning",
+      "AreaLabel": "Data quality"
+    },
+    {
+      "Severity": "Opportunity",
+      "Area": "Trend",
+      "Title": "Total Amount fell 32% in Mar 2026",
+      "Detail": "It went from ₹2.74Cr in Feb to ₹1.85Cr in Mar 2026. 73% of the fall came from Region = \"East\" (₹74.25L → ₹9.85L). (5 extreme values were left out so they can't fake a spike.)",
+      "Recommendation": "Start with Region \"East\": it explains most of the dip.",
+      "Columns": [
+        "Order Date",
+        "Amount"
+      ],
+      "Weight": 7.620164860958475,
+      "SeverityLabel": "Business signal",
+      "AreaLabel": "Trends"
+    },
+    {
+      "Severity": "Opportunity",
+      "Area": "Distribution",
+      "Title": "One Product brings in 38% of Amount",
+      "Detail": "\"Laptop Pro 14\" accounts for ₹20.93Cr of ₹55.49Cr.",
+      "Recommendation": "It dominates the total, so any change there moves the whole number. Track it on its own line.",
+      "Columns": [
+        "Product",
+        "Amount"
+      ],
+      "Weight": 6.131568261191442,
+      "SeverityLabel": "Business signal",
+      "AreaLabel": "Distribution"
+    },
+    {
+      "Severity": "Opportunity",
+      "Area": "Trend",
+      "Title": "Total Amount jumped 50% in Apr 2026",
+      "Detail": "It went from ₹1.85Cr to ₹2.77Cr. Most of the increase came from Category = \"Computers\" (₹1.24Cr → ₹1.88Cr).",
+      "Recommendation": "Find out what worked that month and whether it can be repeated.",
+      "Columns": [
+        "Order Date",
+        "Amount"
+      ],
+      "Weight": 4.991272931564352,
+      "SeverityLabel": "Business signal",
+      "AreaLabel": "Trends"
+    },
+    {
+      "Severity": "Opportunity",
+      "Area": "Relationship",
+      "Title": "Quantity depends strongly on Product",
+      "Detail": "Product explains about 27% of the variation in Quantity. \"Mechanical Keyboard\" averages 5.89, against 1.87 for \"Laptop Air 13\" (3.2× more).",
+      "Recommendation": "Always split Quantity by Product in reporting; a single average hides the difference.",
+      "Columns": [
+        "Product",
+        "Quantity"
+      ],
+      "Weight": 4.818254431479931,
+      "SeverityLabel": "Business signal",
+      "AreaLabel": "Relationships"
+    },
+    {
+      "Severity": "Opportunity",
+      "Area": "Relationship",
+      "Title": "Unit Price is effectively set by Product",
+      "Detail": "Product explains about 100% of the variation in Unit Price. \"Laptop Pro 14\" averages ₹78,011, against ₹900.16 for \"Wireless Mouse\" (86.7× more).",
+      "Recommendation": "Treat Unit Price as a property of Product (like a price list) rather than a result to explain.",
+      "Columns": [
+        "Product",
+        "Unit Price"
+      ],
+      "Weight": 3,
+      "SeverityLabel": "Business signal",
+      "AreaLabel": "Relationships"
+    },
+    {
+      "Severity": "Opportunity",
+      "Area": "Relationship",
+      "Title": "Unit Price is effectively set by Category",
+      "Detail": "Category explains about 93% of the variation in Unit Price. \"Computers\" averages ₹68,339, against ₹4,351 for \"Accessories\" (15.7× more).",
+      "Recommendation": "Treat Unit Price as a property of Category (like a price list) rather than a result to explain.",
+      "Columns": [
+        "Category",
+        "Unit Price"
+      ],
+      "Weight": 3,
+      "SeverityLabel": "Business signal",
+      "AreaLabel": "Relationships"
+    },
+    {
+      "Severity": "Info",
+      "Area": "Trend",
+      "Title": "Total Amount is growing about 2.1% a month",
+      "Detail": "A straight-line fit across 22 full months points up.",
+      "Recommendation": "Plan capacity and targets for the trend, not the last month.",
+      "Columns": [
+        "Order Date"
+      ],
+      "Weight": 3.4238373078153255,
+      "SeverityLabel": "Note",
+      "AreaLabel": "Trends"
+    },
+    {
+      "Severity": "Info",
+      "Area": "Distribution",
+      "Title": "A few large values pull up the average of Amount",
+      "Detail": "The average is ₹87,693 but the median is ₹67,134: most rows are small and a long tail of big ones lifts the mean.",
+      "Recommendation": "Use the median when you describe a typical Amount.",
+      "Columns": [
+        "Amount"
+      ],
+      "Weight": 2,
+      "SeverityLabel": "Note",
+      "AreaLabel": "Distribution"
+    },
+    {
+      "Severity": "Info",
+      "Area": "Trend",
+      "Title": "November 2026 is only partly in the file",
+      "Detail": "The data stops part-way through the month, so its total will look low next to full months.",
+      "Recommendation": "Leave the last month out of month-on-month comparisons, or label it as month-to-date.",
+      "Columns": [
+        "Order Date"
+      ],
+      "Weight": 2,
+      "SeverityLabel": "Note",
+      "AreaLabel": "Trends"
+    }
+  ],
+  "Domain": "sales",
+  "ExecutiveSummary": "This file holds 6,914 rows and 13 columns of sales data, covering Jan 2025 to Nov 2026. Data quality is fair at 73/100, with 1 critical issue and 8 warnings to resolve before the numbers are relied on. The most important fix: Order ID repeats 45 times. The headline business signal: Total Amount fell 32% in Mar 2026. It went from ₹2.74Cr in Feb to ₹1.85Cr in Mar 2026. 73% of the fall came from Region = \"East\" (₹74.25L → ₹9.85L). (5 extreme values were left out so they can't fake a spike.)",
+  "LoadNotes": [
+    "Read as UTF-8 text.",
+    "Columns are separated by commas.",
+    "Skipped 2 lines above the header (titles or notes)."
+  ],
+  "NumericMeasures": [
+    "Quantity",
+    "Unit Price",
+    "Discount %",
+    "Amount"
+  ]
+}

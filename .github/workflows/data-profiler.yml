@@ -1,0 +1,60 @@
+name: Data Profiler
+
+on:
+  push:
+    paths:
+      - "DataProfiler/**"
+      - ".github/workflows/data-profiler.yml"
+  pull_request:
+    paths:
+      - "DataProfiler/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: DataProfiler
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build
+        run: dotnet build DataProfiler.sln -c Release
+
+      - name: Test
+        run: dotnet test tests/DataProfiler.Core.Tests -c Release --no-build
+
+      - name: Publish desktop app
+        run: dotnet publish src/DataProfiler.App -c Release -o publish
+
+      # Opens the real window, loads a messy sample, renders every page in light and dark to PNG, then exits.
+      - name: Smoke test the window
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath publish/DataProfiler.exe -ArgumentList '--smoke', 'samples/sales-messy.csv', 'smoke' -PassThru
+          if (-not $p.WaitForExit(240000)) { $p.Kill(); throw 'The smoke test did not finish within 4 minutes.' }
+          Get-ChildItem smoke | Format-Table Name, Length
+          if (Test-Path smoke/smoke-error.txt) { Get-Content smoke/smoke-error.txt; throw 'The smoke test reported an error.' }
+          if ($p.ExitCode -ne 0) { throw "The smoke test exited with code $($p.ExitCode)." }
+          if ((Get-ChildItem smoke -Filter *.png).Count -lt 17) { throw 'Some pages were not rendered.' }
+          Get-Content smoke/smoke-report.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DataProfiler-win-x64
+          path: DataProfiler/publish/DataProfiler.exe
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: DataProfiler-screenshots
+          path: DataProfiler/smoke/
+          if-no-files-found: ignore

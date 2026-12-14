@@ -1,0 +1,103 @@
+<UserControl x:Class="DataProfiler.App.Views.ColumnsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:oxy="http://oxyplot.org/wpf"
+             xmlns:c="clr-namespace:DataProfiler.App.Controls">
+    <Grid Margin="28,8,28,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+            <DockPanel Margin="0,12,0,20">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <ui:Button Content="HTML report" Appearance="Primary" Icon="{ui:SymbolIcon DocumentData24}" Command="{Binding ExportHtmlCommand}" Margin="0,0,8,0" />
+                    <ui:Button Content="Excel" Icon="{ui:SymbolIcon DocumentTable24}" Command="{Binding ExportExcelCommand}" Margin="0,0,8,0" />
+                    <ui:Button Content="JSON" Icon="{ui:SymbolIcon Code24}" Command="{Binding ExportJsonCommand}" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Eyebrow}" Text="COLUMNS" />
+                    <TextBlock Style="{StaticResource H1}" Text="Every column, profiled" Margin="0,4,0,2" />
+                    <TextBlock Style="{StaticResource Caption}" Text="Pick a column to see its type, gaps, spread and what stands out. Columns with something to look at are marked." TextWrapping="Wrap" />
+                </StackPanel>
+            </DockPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ContentControl Grid.Column="0" Style="{StaticResource GlassCard}" Padding="8" Margin="0">
+                <ListBox Style="{StaticResource PlainList}" ItemsSource="{Binding Columns}" SelectedItem="{Binding SelectedColumn}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel>
+                                <Ellipse DockPanel.Dock="Right" Width="8" Height="8" Fill="{DynamicResource SevWarning}" VerticalAlignment="Center"
+                                         Visibility="{Binding HasIssue, Converter={StaticResource BoolToVis}}" ToolTip="Has something to look at" />
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimary}" />
+                                    <TextBlock Style="{StaticResource Caption}">
+                                        <Run Text="{Binding Type, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding Missing, Mode=OneWay}" /><Run Text=" missing" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </ContentControl>
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel DataContext="{Binding}">
+                    <ContentControl Style="{StaticResource GlassCardStrong}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Eyebrow}" Text="{Binding SelectedColumn.Type}" />
+                            <TextBlock Style="{StaticResource H2}" Text="{Binding SelectedColumn.Name}" Margin="0,2,0,12" TextWrapping="Wrap" />
+                            <ItemsControl ItemsSource="{Binding ColumnFacts}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="4" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource GlassTile}" Margin="0,0,8,8">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Label}" Style="{StaticResource Caption}" />
+                                                <TextBlock Text="{Binding Value}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassCard}" Visibility="{Binding ColumnChart, Converter={StaticResource HasValue}}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H3}" Text="{Binding ColumnChart.Title}" Margin="0,0,0,8" />
+                            <oxy:PlotView Model="{Binding ColumnChart.Model}" Height="280" Background="Transparent" />
+                        </StackPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassCard}" Visibility="{Binding ColumnInsights, Converter={StaticResource HasValue}}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H3}" Text="What stands out" Margin="0,0,0,10" />
+                            <ItemsControl ItemsSource="{Binding ColumnInsights}">
+                                <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource GlassTile}" Margin="0,0,0,8">
+                                        <DockPanel>
+                                            <Border DockPanel.Dock="Left" Style="{StaticResource SeverityBar}" />
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}" />
+                                                <TextBlock Text="{Binding Recommendation}" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ContentControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>
