@@ -1,0 +1,39 @@
+name: Smoke shots (temporary)
+
+on:
+  push:
+    branches: [smoke-shots]
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: DataProfiler
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build app
+        run: dotnet build src/DataProfiler.App -c Release -o appbin
+      - name: Smoke test the window
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath appbin/DataProfiler.exe -ArgumentList '--smoke', 'samples/sales-messy.csv', 'smoke' -PassThru
+          if (-not $p.WaitForExit(240000)) { $p.Kill(); throw 'timeout' }
+          Get-ChildItem smoke | Format-Table Name, Length
+      - name: Save shots to this scratch branch
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force ../shots | Out-Null
+          Copy-Item smoke/* ../shots/
+          cd ..
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add shots
+          git commit -m "Smoke screenshots"
+          git push origin HEAD:smoke-shots
