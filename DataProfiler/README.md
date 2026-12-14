@@ -4,6 +4,13 @@ A Windows desktop app that reads any table of data and briefs you on it like a s
 
 Built with C# and .NET 8 (WPF with the Fluent look from WPF UI, MVVM). Microsoft blue and the Fluent neutral palette, frosted glass panels over Mica, light and dark themes. Everything runs locally: the file you open never leaves your computer.
 
+![Overview page in the light theme, with the quality score, executive summary and headline numbers](docs/images/overview-light.png)
+
+| | |
+|---|---|
+| ![Findings page](docs/images/findings-light.png) | ![Trends page in the dark theme](docs/images/trends-dark.png) |
+| ![Columns page in the dark theme](docs/images/columns-dark.png) | Screenshots are taken automatically by the build on Windows, from the made-up `sales-messy.csv` sample. |
+
 ## What it does
 
 1. **Reads messy files.** Finds the real header row under title lines, detects the delimiter and the encoding (UTF-8, UTF-16, Windows-1252), fills merged cells in Excel, treats `#N/A` and other formula errors as blanks, flattens nested JSON, and reads rows out of XML. Dates in day-first (Indian, UK) or month-first (US) order are worked out from the data itself.
