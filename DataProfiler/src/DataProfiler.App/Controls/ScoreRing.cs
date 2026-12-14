@@ -33,7 +33,10 @@ public sealed class ScoreRing : FrameworkElement
 
     private static Brush Freeze(Brush b) { b.Freeze(); return b; }
 
-    protected override Size MeasureOverride(Size availableSize) => new(160, 160);
+    // Never ask for more than the space given: a larger desired size makes WPF clip and shift the ring.
+    protected override Size MeasureOverride(Size availableSize) =>
+        new(double.IsInfinity(availableSize.Width) ? 160 : Math.Min(160, availableSize.Width),
+            double.IsInfinity(availableSize.Height) ? 160 : Math.Min(160, availableSize.Height));
 
     protected override void OnRender(DrawingContext dc)
     {

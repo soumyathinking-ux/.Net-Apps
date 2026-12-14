@@ -142,10 +142,21 @@ public static class ChartFactory
         model.Axes.Add(ValueAxis(dark, AxisPosition.Left, fmt));
 
         var full = t.LastMonthPartial ? t.Points.Take(t.Points.Count - 1).ToList() : t.Points.ToList();
+        // The area gives the soft fill only; the line on top carries the stroke, markers and tracker.
         var area = new AreaSeries
         {
-            Color = Blue(dark),
+            Color = OxyColors.Transparent,
+            Color2 = OxyColors.Transparent,
             Fill = OxyColor.FromAColor(dark ? (byte)60 : (byte)40, Blue(dark)),
+            StrokeThickness = 0,
+            MarkerType = MarkerType.None,
+            ConstantY2 = 0,
+            Selectable = false,
+            TrackerFormatString = "",
+        };
+        var line = new LineSeries
+        {
+            Color = Blue(dark),
             StrokeThickness = 2.5,
             MarkerType = MarkerType.Circle,
             MarkerSize = 3,
@@ -153,8 +164,13 @@ public static class ChartFactory
             CanTrackerInterpolatePoints = false,
             TrackerFormatString = "{2:MMM yyyy}\n{4:#,0.##}",
         };
-        foreach (var p in full) area.Points.Add(DateTimeAxis.CreateDataPoint(p.Month, p.Value));
+        foreach (var p in full)
+        {
+            area.Points.Add(DateTimeAxis.CreateDataPoint(p.Month, p.Value));
+            line.Points.Add(DateTimeAxis.CreateDataPoint(p.Month, p.Value));
+        }
         model.Series.Add(area);
+        model.Series.Add(line);
 
         if (t.LastMonthPartial && t.Points.Count >= 2)
         {
@@ -169,7 +185,7 @@ public static class ChartFactory
             model.Series.Add(partial);
         }
 
-        void Mark(TrendMove? move, OxyColor color, string label)
+        void Mark(TrendMove? move, OxyColor color, string label, bool below)
         {
             if (move is null) return;
             model.Annotations.Add(new PointAnnotation
@@ -177,11 +193,12 @@ public static class ChartFactory
                 X = DateTimeAxis.ToDouble(move.Month), Y = move.After, Size = 7, Fill = color,
                 Stroke = OxyColors.White, StrokeThickness = 2,
                 Text = $"{label} {NumberFormat.Pct(Math.Abs(move.ChangeShare), 0)}", TextColor = color,
-                TextVerticalAlignment = VerticalAlignment.Bottom, FontWeight = FontWeights.Bold,
+                TextVerticalAlignment = below ? VerticalAlignment.Top : VerticalAlignment.Bottom, FontWeight = FontWeights.Bold,
+                TextMargin = 10,
             });
         }
-        Mark(t.BiggestDrop, OxyColor.Parse(dark ? "#FF99A4" : "#C42B1C"), "▼");
-        Mark(t.BiggestRise is { ChangeShare: >= 0.2 } r ? r : null, OxyColor.Parse(dark ? "#6CCB5F" : "#107C10"), "▲");
+        Mark(t.BiggestDrop, OxyColor.Parse(dark ? "#FF99A4" : "#C42B1C"), "▼", below: true);
+        Mark(t.BiggestRise is { ChangeShare: >= 0.2 } r ? r : null, OxyColor.Parse(dark ? "#6CCB5F" : "#107C10"), "▲", below: false);
         return model;
     }
 }

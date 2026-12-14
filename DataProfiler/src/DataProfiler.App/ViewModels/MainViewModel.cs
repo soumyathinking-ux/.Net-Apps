@@ -409,7 +409,8 @@ public sealed partial class MainViewModel : ObservableObject
             { Numeric.Histogram.Count: > 0 } when c.Role is not ColumnRole.Identifier and not ColumnRole.Flag =>
                 new ChartHolder("Distribution", ChartFactory.Histogram(c, dark)),
             { Dates.ByMonth.Count: > 1 } => new ChartHolder("Rows per month", ChartFactory.Months(c.Dates.ByMonth, dark)),
-            { TopValues.Count: > 0 } => new ChartHolder("Most common values",
+            { TopValues.Count: > 0 } when c.Role is not ColumnRole.Identifier and not ColumnRole.FreeText and not ColumnRole.Email and not ColumnRole.Phone && c.UniqueShare < 0.9 =>
+                new ChartHolder("Most common values",
                 ChartFactory.TopValues(c.TopValues.Take(10).Select(v => (v.Value, (double)v.Count)).ToList(), dark)),
             _ => null,
         };
